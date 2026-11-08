@@ -673,6 +673,8 @@ Gdk::Rectangle EditTextView::get_cursor_root_origin()
 //
 void EditTextView::show_aalist_popup()
 {
+    // TOOD: GTK4 [Menu] AAMenu を Gtk::Menu 継承から変更して再構築をする。
+#ifndef USE_GTKMM4
     if( CORE::get_aamanager()->get_size() )
     {
         m_aapopupmenu = std::make_unique<AAMenu>( *dynamic_cast<Gtk::Window*>( get_toplevel() ) );
@@ -703,6 +705,7 @@ void EditTextView::show_aalist_popup()
                             0, gtk_get_current_event_time() );
 #endif
     }
+#endif // USE_GTKMM4
 }
 
 

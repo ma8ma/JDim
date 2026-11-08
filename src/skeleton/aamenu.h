@@ -6,6 +6,7 @@
 
 #ifndef _AAMENU_H
 #define _AAMENU_H
+#ifndef USE_GTKMM4
 
 #include <gtkmm.h>
 #include <map>
@@ -63,4 +64,5 @@ namespace SKELETON
     };
 }
 
+#endif // USE_GTKMM4
 #endif

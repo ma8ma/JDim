@@ -62,7 +62,9 @@ namespace SKELETON
 #endif
 
         // AAポップアップ
+#ifndef USE_GTKMM4
         std::unique_ptr<AAMenu> m_aapopupmenu;
+#endif
 
       public:
 

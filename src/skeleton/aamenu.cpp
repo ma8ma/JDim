@@ -1,5 +1,7 @@
 // AA 選択ポップアップメニュークラス
 
+// TOOD: GTK4 [Menu] AAMenu を Gtk::Menu 継承から変更して再構築をする。
+#ifndef USE_GTKMM4
 //#define _DEBUG
 #include "gtkmmversion.h"
 #include "jddebug.h"
@@ -323,4 +325,4 @@ void AAMenu::slot_aainput_menu_clicked( Gtk::MenuItem* item )
     m_sig_selected.emit( CORE::get_aamanager()->get_aa( id ) );
     CORE::get_aamanager()->append_history( id );
 }
-
+#endif // USE_GTKMM4
