@@ -63,6 +63,7 @@ MenuButton::MenuButton( const bool show_arrow, Gtk::Widget* label, bool expand, 
     show_all_children();
 #endif
 
+#ifndef USE_GTKMM4
     // メニュー項目作成
     // Gtk::Action と Gtk::ActionGroup は GTK4 で廃止予定のため、
     // MenuItem を直接生成して signal_activate() を接続する。
@@ -72,6 +73,7 @@ MenuButton::MenuButton( const bool show_arrow, Gtk::Widget* label, bool expand, 
             sigc::bind( sigc::mem_fun( *this, &MenuButton::slot_menu_selected ), i ) );
         m_menuitems.push_back( item );
     }
+#endif
 
     set_focus_on_click( false );
 }
@@ -102,6 +104,7 @@ void MenuButton::set_tooltip_arrow( const std::string& tooltip )
 //
 void MenuButton::append_menu( std::vector< std::string >& items )
 {
+#ifndef USE_GTKMM4
     // 古いメニューからメニュー項目を取り除いてdelete
     if( m_popupmenu ){
         const int menusize = m_popupmenu->get_children().size();
@@ -131,6 +134,7 @@ void MenuButton::append_menu( std::vector< std::string >& items )
         if( item ) m_popupmenu->append( *item );
     }
     m_popupmenu->show_all();
+#endif
 }
 
 
@@ -140,10 +144,14 @@ void MenuButton::append_menu( std::vector< std::string >& items )
 // virtual
 void MenuButton::show_popupmenu()
 {
+    // TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+    // 呼び出し元でコンパイルエラーが発生するため関数定義は残して空実装にする。
+#ifndef USE_GTKMM4
     if( ! m_popupmenu ) return;
 
     // Specify the current event by nullptr.
     m_popupmenu->popup_at_widget( this, JDLIB::compat::Gravity::SOUTH_WEST, JDLIB::compat::Gravity::NORTH_WEST, nullptr );
+#endif
 }
 
 

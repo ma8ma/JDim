@@ -26,8 +26,10 @@ namespace SKELETON
         SIG_BUTTON_CLICKED m_sig_clicked;
         SIG_SELECTED m_sig_selected;
 
+#ifndef USE_GTKMM4
         std::unique_ptr<Gtk::Menu> m_popupmenu;
         std::vector< Gtk::MenuItem* > m_menuitems;
+#endif
         Gtk::Widget* m_label{};
 
         Gtk::Image* m_arrow{};
