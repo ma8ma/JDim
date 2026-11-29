@@ -162,7 +162,6 @@ void Admin::setup_menu()
     auto builder = Gtk::Builder::create_from_resource( "/com/github/jdimproved/JDim/admin_menu.ui" );
 
     // アクセラレーターキーやマウスジェスチャーの追加は行わない
-    // CONTROL::set_menu_motion() はGTK4で廃止されるGtk::MenuのAPIを使っている
     m_model_popup = JDLIB::compat::dynamic_pointer_cast<Gio::Menu>( builder->get_object( "popup_menu" ) );
 
     // タブの切り替えメニュー

@@ -651,7 +651,6 @@ Gtk::Menu* BBSListViewBase::id2popupmenu( const std::string& id )
     auto it = m_map_popupmenu.find( id );
     if( it == m_map_popupmenu.end() ) {
         // アクセラレーターキーやマウスジェスチャーの追加は行わない
-        // CONTROL::set_menu_motion() はGTK4で廃止されるGtk::MenuのAPIを使っている
         auto menumodel = JDLIB::compat::dynamic_pointer_cast<Gio::MenuModel>( m_builder->get_object( id ) );
         assert( menumodel );
         auto pair = m_map_popupmenu.emplace( id, menumodel );

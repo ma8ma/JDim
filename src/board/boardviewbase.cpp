@@ -285,7 +285,6 @@ void BoardViewBase::setup_action()
     m_popup_menu.attach_to_widget( *this );
 
     // アクセラレーターキーやマウスジェスチャーの追加は行わない
-    // CONTROL::set_menu_motion() はGTK4で廃止されるGtk::MenuのAPIを使っている
     setup_popupmenu( m_popup_menu_mul, builder->get_object( "popup_menu_mul" ) );
     setup_popupmenu( m_popup_menu_delete, builder->get_object( "popup_menu_delete" ) );
     setup_popupmenu( m_popup_menu_favorite_article, builder->get_object( "popup_menu_favorite_article" ) );
