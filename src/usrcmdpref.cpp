@@ -113,6 +113,8 @@ UsrCmdPref::UsrCmdPref( Gtk::Window* parent, const std::string& url )
     m_action_group->add_action( "Delete", sigc::mem_fun( *this, &UsrCmdPref::slot_delete ) );
     m_treeview.insert_action_group( "usrcmd", m_action_group );
 
+    // TODO: GTK4 [Menu] Gio::MenuModel の構築処理を GTK4 でも利用できるようにし、Gtk::PopoverMenu で編集メニューを実装する。
+#ifndef USE_GTKMM4
     auto gmenu = Gio::Menu::create();
     gmenu->append( "新規コマンド(_C)", "usrcmd.NewCmd" );
     gmenu->append( "名前変更(_R)", "usrcmd.Rename" );
@@ -123,6 +125,7 @@ UsrCmdPref::UsrCmdPref( Gtk::Window* parent, const std::string& url )
     gmenu->append_submenu( "削除(_D)", submenu );
     m_treeview_menu.bind_model( gmenu, true );
     m_treeview_menu.attach_to_widget( m_treeview );
+#endif
 
     m_treeview.xml2tree( CORE::get_usrcmd_manager()->xml_document(), m_treestore, ROOT_NODE_NAME_USRCMD );
 
@@ -254,8 +257,10 @@ void UsrCmdPref::show_popupmenu()
         act_delete->set_enabled( true );
     }
 
+#ifndef USE_GTKMM4
     // Specify the current event by nullptr.
     m_treeview_menu.popup_at_pointer( nullptr );
+#endif
 }
 
 

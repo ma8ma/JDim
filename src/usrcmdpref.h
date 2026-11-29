@@ -51,7 +51,9 @@ namespace CORE
 
         // ポップアップメニュー
         Glib::RefPtr<Gio::SimpleActionGroup> m_action_group;
+#ifndef USE_GTKMM4
         Gtk::Menu m_treeview_menu;
+#endif
 
         CONTROL::Control m_control;
 
