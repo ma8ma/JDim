@@ -528,7 +528,9 @@ void EditTextView::on_populate_popup( Gtk::Menu* menu )
 //
 void EditTextView::slot_select_aamenu()
 {
+#ifndef USE_GTKMM4
     if( m_context_menu ) m_context_menu->hide();
+#endif
     show_aalist_popup();
 }
 
@@ -538,7 +540,9 @@ void EditTextView::slot_select_aamenu()
 //
 void EditTextView::slot_quote_clipboard()
 {
+#ifndef USE_GTKMM4
     if( m_context_menu ) m_context_menu->hide();
+#endif
 
     Glib::RefPtr< Gtk::Clipboard > clip = Gtk::Clipboard::get();
     std::string text = clip->wait_for_text();
@@ -555,7 +559,9 @@ void EditTextView::slot_quote_clipboard()
 //
 void EditTextView::slot_convert_space()
 {
+#ifndef USE_GTKMM4
     if( m_context_menu ) m_context_menu->hide();
+#endif
 
     Glib::RefPtr< Gtk::TextBuffer > buffer = get_buffer();
     std::string text = buffer->get_text();
@@ -601,7 +607,9 @@ void EditTextView::slot_convert_space()
 //
 void EditTextView::slot_write_jdinfo()
 {
+#ifndef USE_GTKMM4
     if( m_context_menu ) m_context_menu->hide();
+#endif
 
     std::string jdinfo = ENVIRONMENT::get_jdinfo();
 
@@ -631,7 +639,9 @@ void EditTextView::slot_hide_popupmenu()
     std::cout << "EditTextView::slot_hide_popupmenu\n";
 #endif
 
+#ifndef USE_GTKMM4
     m_context_menu = nullptr;
+#endif
     SESSION::set_popupmenu_shown( false );
 }
 

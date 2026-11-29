@@ -57,7 +57,9 @@ namespace SKELETON
         int m_line_offset;
 
         // コンテキストメニュー
+#ifndef USE_GTKMM4
         Gtk::Menu* m_context_menu{};
+#endif
 
         // AAポップアップ
         std::unique_ptr<AAMenu> m_aapopupmenu;
