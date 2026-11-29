@@ -168,7 +168,7 @@ void ARTICLE::ArticleViewBase::setup_action()
     m_action_group->add_action( "SaveDat", sigc::mem_fun( *this, &ArticleViewBase::slot_save_dat ) );
     m_action_group->add_action( "CopyInfo", sigc::mem_fun( *this, &ArticleViewBase::slot_copy_article_info ) );
 
-    // TODO: GTK4 ユーザーコマンドは現段階では省略します。GTKMM4 版をマージ完了後に対応します。
+    // TODO: GTK4 [Menu] ユーザーコマンドは現段階では省略します。GTKMM4 版をマージ完了後に対応します。
 
     insert_action_group( "article", m_action_group );
 
@@ -184,6 +184,8 @@ void ARTICLE::ArticleViewBase::setup_action()
         menu.attach_to_widget( *this );
     };
 
+    // TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#if 0
     // 削除ボタン押したときのポップアップ
     bind_menumodel( m_popup_menu_delete, "popup_menu_delete" );
 
@@ -211,9 +213,10 @@ void ARTICLE::ArticleViewBase::setup_action()
     // 通常メニュー
     m_popup_menu.bind_model( create_context_menu(), true );
     m_popup_menu.attach_to_widget( *this );
+#endif
 
     // ポップアップメニューにショートカットキーやマウスジェスチャを表示
-    // TODO: GTK4 Gio::Menu は Gtk::Menu にバインドすると変更がフリーズされるためラベルを変更することができない。
+    // TODO: GTK4 [Menu] Gio::Menu は Gtk::Menu にバインドすると変更がフリーズされるためラベルを変更することができない。
     // 別の仕組みを検討する。
 }
 
@@ -355,7 +358,7 @@ bool ARTICLE::ArticleViewBase::add_menu_item( const int item, const Glib::RefPtr
                 auto submenu = Gio::Menu::create();
 
                 auto subsection = Gio::Menu::create();
-                // TODO: GTK4 CONFIG::get_menu_search_web() の設定で項目名を変更できるがフェーズ1では省略します。
+                // TODO: GTK4 [Menu] CONFIG::get_menu_search_web() の設定で項目名を変更できるがフェーズ1では省略します。
                 subsection->append( "WEB検索(_W)", "article.SearchWeb" );
                 submenu->append_section( subsection );
 
@@ -364,7 +367,7 @@ bool ARTICLE::ArticleViewBase::add_menu_item( const int item, const Glib::RefPtr
                 submenu->append_section( subsection );
 
                 subsection = Gio::Menu::create();
-                // TODO: GTK4 CONFIG::get_menu_search_title() の設定で項目名を変更できるがフェーズ1では省略します。
+                // TODO: GTK4 [Menu] CONFIG::get_menu_search_title() の設定で項目名を変更できるがフェーズ1では省略します。
                 subsection->append( "スレタイ検索(_T)", "article.SearchTitle" );
                 submenu->append_section( subsection );
 
@@ -414,7 +417,7 @@ bool ARTICLE::ArticleViewBase::add_menu_item( const int item, const Glib::RefPtr
 
             // ユーザコマンド
         case ITEM_USER_COMMAND:
-            // TODO: GTK4 ユーザーコマンドは現段階では省略します。GTKMM4 版をマージ完了後に対応します。
+            // TODO: GTK4 [Menu] ユーザーコマンドは現段階では省略します。GTKMM4 版をマージ完了後に対応します。
             return false;
 
             // リンクのURLをコピー
@@ -572,7 +575,7 @@ void ARTICLE::ArticleViewBase::activate_act_before_popupmenu( const std::string&
         }
     };
 
-    // TODO: GTK4 GMenu ではサブメニュー親の sensitive が Action に連動しないため、
+    // TODO: GTK4 [Menu] GMenu ではサブメニュー親の sensitive が Action に連動しないため、
     // 通常メニューの「抽出」サブメニュー自体は無効化せず、子のメニュー項目だけ enabled を落とします。
     // サブメニュー親の無効化をどうするかは後続のフェーズで決めます。
     // GTK4ではサブメニュー親を無効化できないため、各子Action側でURLの有無も判定します。
@@ -617,7 +620,7 @@ void ARTICLE::ArticleViewBase::activate_act_before_popupmenu( const std::string&
     set_action_enabled( "ExecSearchCacheAll", selection_ok );
     set_action_enabled( "SearchTitle", selection_ok );
 
-    // TODO: GTK4 ユーザーコマンドは現段階では省略します。GTKMM4 版をマージ完了後に対応します。
+    // TODO: GTK4 [Menu] ユーザーコマンドは現段階では省略します。GTKMM4 版をマージ完了後に対応します。
 
     // ブックマークがセットされていない
     const bool has_bookmark = m_article->get_num_bookmark() != 0; // 元のコードは int 値の暗黙的 bool 変換だった
@@ -677,7 +680,7 @@ void ARTICLE::ArticleViewBase::activate_act_before_popupmenu( const std::string&
         }
 
         // 削除
-        // TODO: GTK4 GMenu ではサブメニュー親の sensitive が Action に連動しないため、
+        // TODO: GTK4 [Menu] GMenu ではサブメニュー親の sensitive が Action に連動しないため、
         // 「削除」サブメニュー自体は無効化せず、子の DeleteImage だけ enabled を落とします。
         // サブメニュー親の無効化をどうするかは後続のフェーズで決めます。
         set_action_enabled( "DeleteImage", DBIMG::get_code( url ) != HTTP_INIT && ! DBIMG::is_protected( url ) );
@@ -716,6 +719,8 @@ void ARTICLE::ArticleViewBase::activate_act_before_popupmenu( const std::string&
  * @see SKELETON::View::show_popupmenu()
  * @return 未実装のため nullptr
  */
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#if 0
 Gtk::Menu* ARTICLE::ArticleViewBase::get_popupmenu( const std::string& url )
 {
     // 表示
@@ -768,3 +773,4 @@ Gtk::Menu* ARTICLE::ArticleViewBase::get_popupmenu( const std::string& url )
 
     return popupmenu;
 }
+#endif

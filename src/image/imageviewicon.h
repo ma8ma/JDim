@@ -27,9 +27,9 @@ namespace IMAGE
 
       protected:
 
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu( const std::string& url ) override;
         // マウスホイールのイベント(タブ切り替え)は親ウィジェットで処理する
-#ifndef USE_GTKMM4
         bool slot_scroll_event( GdkEventScroll* event ) override { return false; }
 #endif
 

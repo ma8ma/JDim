@@ -22,7 +22,9 @@ namespace ARTICLE
       protected:
 
         // ポップアップメニューは表示しない
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu( const std::string& url ) override { return nullptr; }
+#endif
 
       private:
 

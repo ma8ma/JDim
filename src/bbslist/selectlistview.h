@@ -39,7 +39,9 @@ namespace BBSLIST
 
         bool open_row( Gtk::TreePath& path, const bool tab ) override;
         void switch_rightview() override {} // boardに移動しないようにキャンセル
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu( const std::string& url ) override;
+#endif
     };
 
 }

@@ -53,9 +53,11 @@ namespace IMAGE
 #ifdef USE_GTKMM4
         Glib::RefPtr<Gio::SimpleActionGroup> m_action_group;
 
+#if 0
         Gtk::Menu m_popup_menu;
         Gtk::Menu m_popup_menu_icon;
         Gtk::Menu m_popup_menu_popup;
+#endif
 #endif
 
       protected:
@@ -122,7 +124,9 @@ namespace IMAGE
         void set_image_to_buffer();
 
         void activate_act_before_popupmenu( const std::string& url ) override;
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu_impl( const Glib::ustring& menu_name );
+#endif
 
         void delete_view_impl( const bool show_diag );
         void slot_cancel_mosaic();

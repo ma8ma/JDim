@@ -94,6 +94,7 @@ namespace ARTICLE
 #ifdef USE_GTKMM4
         Glib::RefPtr<Gio::SimpleActionGroup> m_action_group;
 
+#if 0
         Gtk::Menu m_popup_menu_delete;
         Gtk::Menu m_popup_menu_broken;
         Gtk::Menu m_popup_menu_res;
@@ -103,6 +104,7 @@ namespace ARTICLE
         Gtk::Menu m_popup_menu_abone;
         Gtk::Menu m_popup_menu_img;
         Gtk::Menu m_popup_menu;
+#endif
 #endif
 
     public:
@@ -183,7 +185,9 @@ namespace ARTICLE
         void activate_act_before_popupmenu( const std::string& url ) override;
 
         // ポップアップメニュー取得
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu( const std::string& url ) override;
+#endif
 
         // レスポップアップを隠す
         void hide_popup( const bool force = false );

@@ -28,7 +28,9 @@ namespace BBSLIST
         // xml保存
         void save_xml() override;
 
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu( const std::string& url ) override;
+#endif
 
       private:
 

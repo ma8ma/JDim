@@ -93,7 +93,9 @@ namespace BBSLIST
 
         Glib::RefPtr<Gio::SimpleActionGroup> m_action_group;
         Glib::RefPtr<Gtk::Builder> m_builder;
+#ifndef USE_GTKMM4
         std::map<std::string, Gtk::Menu> m_map_popupmenu;
+#endif
 
       protected:
 
@@ -196,7 +198,9 @@ namespace BBSLIST
                             JDLIB::span<const std::string_view> remove_dirs );
 
         // idからポップアップメニュー取得
+#ifndef USE_GTKMM4
         Gtk::Menu* id2popupmenu( const std::string& id );
+#endif
 
       public:
 

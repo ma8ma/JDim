@@ -100,11 +100,13 @@ namespace BOARD
 
         // 右クリックメニュー
         Glib::RefPtr<Gio::SimpleActionGroup> m_action_group;
+#ifndef USE_GTKMM4
         Gtk::Menu m_popup_menu_delete;
         Gtk::Menu m_popup_menu_favorite_article;
         Gtk::Menu m_popup_menu_favorite;
         Gtk::Menu m_popup_menu_mul;
         Gtk::Menu m_popup_menu;
+#endif
 
     public:
 
@@ -195,7 +197,9 @@ namespace BOARD
         void activate_act_before_popupmenu( const std::string& url ) override;
 
         // ポップアップメニュー取得
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu( const std::string& url ) override;
+#endif
 
         // view更新
         void update_view_impl( const std::vector< DBTREE::ArticleBase* >& list_article, const bool loading_fin );
@@ -221,7 +225,9 @@ namespace BOARD
     private:
 
         void setup_action();
+#ifndef USE_GTKMM4
         void setup_popupmenu( Gtk::Menu& menu, const Glib::RefPtr<Glib::Object>& model );
+#endif
 
         // 通常の右クリックメニューの作成
         Glib::RefPtr<Gio::MenuModel> create_context_menu() const;

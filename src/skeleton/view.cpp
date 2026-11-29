@@ -196,6 +196,9 @@ bool View::is_mouse_on_view() const
  */
 void View::show_popupmenu( const std::string& url, PopupMenuPosition position, Gtk::Widget* anchor_widget )
 {
+    // TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+    // 呼び出し元でコンパイルエラーが発生するため関数定義は残して空実装にする。
+#ifndef USE_GTKMM4
     // ポップアップメニューを表示する前にメニューのアクティブ状態を切り替える
     activate_act_before_popupmenu( url );
 
@@ -236,6 +239,7 @@ void View::show_popupmenu( const std::string& url, PopupMenuPosition position, G
             MISC::ERRMSG( errmsg );
         }
     }
+#endif // USE_GTKMM4
 }
 
 

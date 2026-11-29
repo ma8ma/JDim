@@ -107,9 +107,12 @@ void IMAGE::ImageViewBase::setup_popupmenu()
         menu.attach_to_widget( *this );
     };
 
+    // TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#if 0
     bind_menumodel( m_popup_menu, builder->get_object( "popup_menu" ) );
     bind_menumodel( m_popup_menu_icon, builder->get_object( "popup_menu_icon" ) );
     bind_menumodel( m_popup_menu_popup, builder->get_object( "popup_menu_popup" ) );
+#endif
 }
 
 
@@ -160,7 +163,7 @@ void IMAGE::ImageViewBase::activate_act_before_popupmenu( [[maybe_unused]] const
         "ZoomOutImage",
         "AppendFavorite",
         "Save",
-        // TODO: GTK4 GMenu ではサブメニュー親の sensitive が Action に連動しないため、
+        // TODO: GTK4 [Menu] GMenu ではサブメニュー親の sensitive が Action に連動しないため、
         // 「サイズ変更」サブメニュー自体は無効化せず、子の Size だけ enabled を落とします。
         // サブメニュー親の無効化をどうするかは後続のフェーズで決めます。
         "Size"
@@ -193,7 +196,7 @@ void IMAGE::ImageViewBase::activate_act_before_popupmenu( [[maybe_unused]] const
     }
 
     // 削除
-    // TODO: GTK4 GMenu ではサブメニュー親の sensitive が Action に連動しないため、
+    // TODO: GTK4 [Menu] GMenu ではサブメニュー親の sensitive が Action に連動しないため、
     // 「削除」サブメニュー自体は無効化せず、子の DeleteImage だけ enabled を落とします。
     // サブメニュー親の無効化をどうするかは後続のフェーズで決めます。
     if( auto act = JDLIB::compat::dynamic_pointer_cast<Gio::SimpleAction>( m_action_group->lookup_action( "DeleteImage" ) ) ) {
@@ -210,7 +213,7 @@ void IMAGE::ImageViewBase::activate_act_before_popupmenu( [[maybe_unused]] const
         act->set_enabled( ! m_img->is_protected() );
     }
 
-    // TODO: GTK4 ユーザーコマンドは現段階ではオミットします。GTKMM4 版をマージ完了後に対応します。
+    // TODO: GTK4 [Menu] ユーザーコマンドは現段階ではオミットします。GTKMM4 版をマージ完了後に対応します。
 
     m_enable_menuslot = true;
 }
@@ -222,6 +225,8 @@ void IMAGE::ImageViewBase::activate_act_before_popupmenu( [[maybe_unused]] const
  * @param[in] menu_name ポップアップメニューの識別パス (例: "/popup_menu")
  * @return menu_name に関連付けされたコンテキストメニュー。見つからない場合は nullptr を返す。
  */
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#if 0
 Gtk::Menu* IMAGE::ImageViewBase::get_popupmenu_impl( const Glib::ustring& menu_name )
 {
     // 構築したメニューを返す
@@ -236,6 +241,7 @@ Gtk::Menu* IMAGE::ImageViewBase::get_popupmenu_impl( const Glib::ustring& menu_n
     }
     return nullptr;
 }
+#endif
 
 
 /**

@@ -646,6 +646,8 @@ void BBSListViewBase::activate_act_before_popupmenu( const std::string& url )
 
 
 // idからポップアップメニュー取得
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#ifndef USE_GTKMM4
 Gtk::Menu* BBSListViewBase::id2popupmenu( const std::string& id )
 {
     auto it = m_map_popupmenu.find( id );
@@ -659,6 +661,7 @@ Gtk::Menu* BBSListViewBase::id2popupmenu( const std::string& id )
     }
     return std::addressof( it->second );
 }
+#endif
 
 
 //

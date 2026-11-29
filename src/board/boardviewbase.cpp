@@ -281,6 +281,8 @@ void BoardViewBase::setup_action()
     // リソース URI: /com/github/jdimproved/JDim/boardview_menu.ui (src/ui/jdim-ui-common.gresource.xml)
     auto builder = Gtk::Builder::create_from_resource( "/com/github/jdimproved/JDim/boardview_menu.ui" );
 
+    // TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#ifndef USE_GTKMM4
     m_popup_menu.bind_model( create_context_menu(), true );
     m_popup_menu.attach_to_widget( *this );
 
@@ -289,14 +291,17 @@ void BoardViewBase::setup_action()
     setup_popupmenu( m_popup_menu_delete, builder->get_object( "popup_menu_delete" ) );
     setup_popupmenu( m_popup_menu_favorite_article, builder->get_object( "popup_menu_favorite_article" ) );
     setup_popupmenu( m_popup_menu_favorite, builder->get_object( "popup_menu_favorite" ) );
+#endif
 }
 
 
+#ifndef USE_GTKMM4
 void BoardViewBase::setup_popupmenu( Gtk::Menu& menu, const Glib::RefPtr<Glib::Object>& model )
 {
     menu.bind_model( JDLIB::compat::dynamic_pointer_cast<Gio::MenuModel>( model ), true );
     menu.attach_to_widget( *this );
 }
+#endif
 
 
 //
@@ -1771,6 +1776,8 @@ void BoardViewBase::activate_act_before_popupmenu( const std::string& url )
 //
 // SKELETON::View::show_popupmenu() を参照すること
 //
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#ifndef USE_GTKMM4
 Gtk::Menu* BoardViewBase::get_popupmenu( const std::string& url )
 {
     // 削除サブメニュー
@@ -1799,6 +1806,7 @@ Gtk::Menu* BoardViewBase::get_popupmenu( const std::string& url )
         return &m_popup_menu_mul;
     }
 }
+#endif
 
 
 //

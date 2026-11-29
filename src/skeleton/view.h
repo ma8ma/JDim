@@ -179,7 +179,9 @@ namespace SKELETON
         virtual void activate_act_before_popupmenu( const std::string& url ){}
 
         //  ポップアップメニュー取得
+#ifndef USE_GTKMM4
         virtual Gtk::Menu* get_popupmenu( const std::string& url ){ return nullptr; }
+#endif
 
         void get_preferred_width_vfunc( int& minimum_width, int& natural_width ) const override;
         void get_preferred_height_vfunc( int& minimum_height, int& natural_height ) const override;
