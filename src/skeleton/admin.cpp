@@ -2191,6 +2191,8 @@ void Admin::slot_tab_menu( int page, int x, int y )
 
     m_clicked_page = page;
 
+    // TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用してタブのポップアップメニューを実装する。
+#ifndef USE_GTKMM4
     if( m_model_tabswitch ){
         m_model_tabswitch->update_labels_and_icons();
 
@@ -2216,6 +2218,7 @@ void Admin::slot_tab_menu( int page, int x, int y )
 
         m_tablabel_menu.popup_at_pointer( nullptr ); // current event
     }
+#endif
 }
 
 
@@ -2226,6 +2229,8 @@ void Admin::slot_show_tabswitchmenu()
     std::cout << "Admin::slot_show_tabswitchmenu\n";
 #endif
 
+    // TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用してタブの切り替えメニューを実装する。
+#ifndef USE_GTKMM4
     if( ! m_model_tabswitch ) {
         m_model_tabswitch = SKELETON::TabSwitchMenu::create( m_notebook.get() );
     }
@@ -2242,6 +2247,7 @@ void Admin::slot_show_tabswitchmenu()
     // Specify the current event by nullptr.
     m_tabswitchmenu.popup_at_widget( &( m_notebook->get_tabswitch_button() ),
                                      JDLIB::compat::Gravity::SOUTH_EAST, JDLIB::compat::Gravity::NORTH_EAST, nullptr );
+#endif
 }
 
 

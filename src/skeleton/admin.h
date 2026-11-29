@@ -51,7 +51,9 @@ namespace SKELETON
         // 右クリックメニュー用
         Glib::RefPtr<Gio::SimpleActionGroup> m_action_group;
         Glib::RefPtr<Gio::Menu> m_model_popup;
+#ifndef USE_GTKMM4
         Gtk::Menu m_tablabel_menu;
+#endif
         int m_prev_n_pages; ///< 前回表示したときのタブ数
         int m_clicked_page;
 
@@ -60,7 +62,9 @@ namespace SKELETON
         Glib::RefPtr<SKELETON::TabSwitchMenu> m_model_tabswitch;
 
         // タブ切り替えメニュー
+#ifndef USE_GTKMM4
         Gtk::Menu m_tabswitchmenu;
+#endif
 
         // view履歴使用
         bool m_use_viewhistory{};
