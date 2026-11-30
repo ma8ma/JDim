@@ -8,7 +8,11 @@
 #include "jdlib/miscgtk.h"
 
 #ifdef GDK_WINDOWING_WAYLAND
+#ifdef USE_GTKMM4
+#include <gdk/wayland/gdkwayland.h>
+#else
 #include <gdk/gdkwayland.h>
+#endif
 #endif
 
 #include <algorithm>
@@ -52,7 +56,11 @@ void PopupWin::slot_resize_popup()
     if( ! m_view ) return;
 
     move_resize();
+#ifdef USE_GTKMM4
+    show();
+#else
     show_all();
+#endif
 }
 
 

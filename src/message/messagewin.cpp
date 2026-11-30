@@ -36,7 +36,9 @@ MessageWin::MessageWin( Gtk::Widget& widget )
 
     if( ! CONFIG::get_fold_message() ) set_transient_for( *CORE::get_mainwindow() );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -53,6 +55,8 @@ MessageWin::~MessageWin()
 }
 
 
+#ifndef USE_GTKMM4
+// TODO: GTK4 [Window] Gtk::Window::signal_close_request() に移行し、メッセージウインドウを閉じる際の処理を移行する。
 bool MessageWin::on_delete_event( GdkEventAny* event )
 {
 #ifdef _DEBUG
@@ -63,6 +67,7 @@ bool MessageWin::on_delete_event( GdkEventAny* event )
 
     return true;
 }
+#endif
 
 
 int MessageWin::get_x_win() const

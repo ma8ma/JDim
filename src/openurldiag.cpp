@@ -22,8 +22,10 @@ OpenURLDialog::OpenURLDialog( const std::string& url )
     set_title( "URLを開く" );
     resize( 600, 1 );
 
-    set_default_response( Gtk::RESPONSE_OK );
+    set_default_response( JDLIB::compat::ResponseType::OK );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     m_label_url.grab_focus();
 }

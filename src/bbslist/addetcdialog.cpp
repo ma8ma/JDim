@@ -23,10 +23,17 @@ AddEtcDialog::AddEtcDialog( const bool move, const std::string& url, const std::
 {
     set_default_size( 600, -1 );
 
-    m_label_name.set_alignment( Gtk::ALIGN_START );
-    m_label_url.set_alignment( Gtk::ALIGN_START );
-    m_label_id.set_alignment( Gtk::ALIGN_START );
-    m_label_pw.set_alignment( Gtk::ALIGN_START );
+#ifdef USE_GTKMM4
+    m_label_name.set_xalign( 0.0 );
+    m_label_url.set_xalign( 0.0 );
+    m_label_id.set_xalign( 0.0 );
+    m_label_pw.set_xalign( 0.0 );
+#else
+    m_label_name.set_alignment( JDLIB::compat::Align::START );
+    m_label_url.set_alignment( JDLIB::compat::Align::START );
+    m_label_id.set_alignment( JDLIB::compat::Align::START );
+    m_label_pw.set_alignment( JDLIB::compat::Align::START );
+#endif
 
     m_label_name.set_mnemonic_widget( m_entry_name );
     m_label_url.set_mnemonic_widget( m_entry_url );
@@ -79,7 +86,9 @@ AddEtcDialog::AddEtcDialog( const bool move, const std::string& url, const std::
         set_title( "外部板追加" );
     }
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -104,8 +113,13 @@ AddEtcBBSMenuDialog::AddEtcBBSMenuDialog( Gtk::Window* parent, const bool edit,
 {
     set_default_size( 600, -1 );
 
-    m_label_name.set_alignment( Gtk::ALIGN_START );
-    m_label_url.set_alignment( Gtk::ALIGN_START );
+#ifdef USE_GTKMM4
+    m_label_name.set_xalign( 0.0 );
+    m_label_url.set_xalign( 0.0 );
+#else
+    m_label_name.set_alignment( JDLIB::compat::Align::START );
+    m_label_url.set_alignment( JDLIB::compat::Align::START );
+#endif
     m_label_name.set_mnemonic_widget( m_entry_name );
     m_label_url.set_mnemonic_widget( m_entry_url );
 
@@ -131,5 +145,7 @@ AddEtcBBSMenuDialog::AddEtcBBSMenuDialog( Gtk::Window* parent, const bool edit,
 
     set_title( edit ? "外部BBSMENU編集" : "外部BBSMENU追加" );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }

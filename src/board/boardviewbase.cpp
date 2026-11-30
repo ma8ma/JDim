@@ -88,10 +88,10 @@ enum
 
 #define DELETE_COLUMN(col) do{ if( ! col ) { delete col; col = nullptr; } }while(0)
 
-// set_sizing( Gtk::TREE_VIEW_COLUMN_FIXED ) を指定して append_columnする
+// set_sizing( JDLIB::compat::TreeViewColumn::Sizing::FIXED ) を指定して append_columnする
 #define APPEND_COLUMN(col,title,model) do{                    \
 col = Gtk::manage( new Gtk::TreeViewColumn( title, model ) );   \
-col->set_sizing( Gtk::TREE_VIEW_COLUMN_FIXED ); \
+col->set_sizing( JDLIB::compat::TreeViewColumn::Sizing::FIXED ); \
 m_treeview.append_column( *col ); \
 }while(0)
 
@@ -114,16 +114,18 @@ BoardViewBase::BoardViewBase( const std::string& url, const bool show_col_board 
     else m_url_board = DBTREE::url_boardbase( url );
 
     m_scrwin.add( m_treeview );
-    m_scrwin.set_policy( Gtk::POLICY_AUTOMATIC, Gtk::POLICY_ALWAYS );
+    m_scrwin.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::ALWAYS );
 
     JDLIB::compat::box_append_expand( *this, m_scrwin );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     // ツリービュー設定
     m_liststore = Gtk::ListStore::create( m_columns );
 
     // セルを固定の高さにする
-    // append_column する前に columnに対して set_sizing( Gtk::TREE_VIEW_COLUMN_FIXED ) すること
+    // append_column する前に columnに対して set_sizing( JDLIB::compat::TreeViewColumn::Sizing::FIXED ) すること
     m_treeview.set_fixed_height_mode( true );
 
 #ifdef _DEBUG
@@ -147,17 +149,28 @@ BoardViewBase::BoardViewBase( const std::string& url, const bool show_col_board 
     m_liststore->set_sort_func( COL_SPEED, sigc::mem_fun( *this, &BoardViewBase::slot_compare_row ) );
     m_liststore->set_sort_func( COL_DIFF, sigc::mem_fun( *this, &BoardViewBase::slot_compare_row ) );
 
+#ifndef USE_GTKMM4
     m_treeview.add_events( Gdk::SMOOTH_SCROLL_MASK );
 
+    // TODO: GTK4 [Mouse] Gtk::GestureClick を追加して signal_pressed に接続し、クリック位置から処理対象を取得する。
     m_treeview.sig_button_press().connect( sigc::mem_fun(*this, &BoardViewBase::slot_button_press ) );
+    // TODO: GTK4 [Mouse] 同じ Gtk::GestureClick の signal_released に接続し、クリック終了時の処理を移行する。
     m_treeview.sig_button_release().connect( sigc::mem_fun(*this, &BoardViewBase::slot_button_release ) );
+    // TODO: GTK4 [Mouse] Gtk::EventControllerMotion を追加して signal_motion に接続し、マウス移動時の処理を移行する。
     m_treeview.sig_motion_notify().connect( sigc::mem_fun(*this, &BoardViewBase::slot_motion_notify ) );
+    // TODO: GTK4 [Key] Gtk::EventControllerKey を追加して signal_key_pressed に接続し、キー値・修飾キーの処理を変更する。
     m_treeview.sig_key_press().connect( sigc::mem_fun(*this, &BoardViewBase::slot_key_press ) );
+    // TODO: GTK4 [Key] 同じ Gtk::EventControllerKey の signal_key_released に接続する。
     m_treeview.sig_key_release().connect( sigc::mem_fun(*this, &BoardViewBase::slot_key_release ) );
+    // TODO: GTK4 [Scroll] Gtk::EventControllerScroll を追加して signal_scroll に接続し、スクロール処理を移行する。
     m_treeview.sig_scroll_event().connect( sigc::mem_fun(*this, &BoardViewBase::slot_scroll_event ) );
+#endif
     m_treeview.set_has_tooltip( true );
     m_treeview.signal_query_tooltip().connect( sigc::mem_fun(*this, &BoardViewBase::slot_query_tooltip) );
+#ifndef USE_GTKMM4
+    // TODO: GTK4 [DnD] Gtk::DragSource を追加し、Gdk::ContentProvider で板の URL を提供する。
     m_treeview.signal_drag_data_get().connect( sigc::mem_fun(*this, &BoardViewBase::slot_drag_data_get ) );
+#endif
     m_treeview.sig_dropped_uri_list().connect( sigc::mem_fun(*this, &BoardViewBase::slot_dropped_url_list ) );
 
     // アクション初期化
@@ -270,23 +283,27 @@ void BoardViewBase::setup_action()
     // リソース URI: /com/github/jdimproved/JDim/boardview_menu.ui (src/ui/jdim-ui-common.gresource.xml)
     auto builder = Gtk::Builder::create_from_resource( "/com/github/jdimproved/JDim/boardview_menu.ui" );
 
+    // TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#ifndef USE_GTKMM4
     m_popup_menu.bind_model( create_context_menu(), true );
     m_popup_menu.attach_to_widget( *this );
 
     // アクセラレーターキーやマウスジェスチャーの追加は行わない
-    // CONTROL::set_menu_motion() はGTK4で廃止されるGtk::MenuのAPIを使っている
     setup_popupmenu( m_popup_menu_mul, builder->get_object( "popup_menu_mul" ) );
     setup_popupmenu( m_popup_menu_delete, builder->get_object( "popup_menu_delete" ) );
     setup_popupmenu( m_popup_menu_favorite_article, builder->get_object( "popup_menu_favorite_article" ) );
     setup_popupmenu( m_popup_menu_favorite, builder->get_object( "popup_menu_favorite" ) );
+#endif
 }
 
 
+#ifndef USE_GTKMM4
 void BoardViewBase::setup_popupmenu( Gtk::Menu& menu, const Glib::RefPtr<Glib::Object>& model )
 {
-    menu.bind_model( Glib::RefPtr<Gio::MenuModel>::cast_dynamic( model ), true );
+    menu.bind_model( JDLIB::compat::dynamic_pointer_cast<Gio::MenuModel>( model ), true );
     menu.attach_to_widget( *this );
 }
+#endif
 
 
 //
@@ -459,7 +476,7 @@ int BoardViewBase::get_row_size() const
 void BoardViewBase::unsorted_column()
 {
     m_liststore->set_sort_column( Gtk::TreeSortable::DEFAULT_UNSORTED_COLUMN_ID,
-                                  Gtk::SortType::SORT_ASCENDING );
+                                  JDLIB::compat::SortType::ASCENDING );
 }
 
 
@@ -523,7 +540,7 @@ void BoardViewBase::update_columns()
                     auto* render_pixbuf = Gtk::make_managed<Gtk::CellRendererPixbuf>();
                     col->pack_start( *render_pixbuf, false );
                     col->add_attribute( *render_pixbuf, "gicon", 0 );
-                    col->set_sizing( Gtk::TREE_VIEW_COLUMN_FIXED );
+                    col->set_sizing( JDLIB::compat::TreeViewColumn::Sizing::FIXED );
                     m_treeview.append_column( *col );
                     m_col_mark = col;
                 }
@@ -616,7 +633,7 @@ void BoardViewBase::update_columns()
         column->set_clickable( true );
 
         // ヘッダをクリックしたときに呼ぶslot
-        column->signal_clicked().connect( sigc::bind< int >( sigc::mem_fun( *this, &BoardViewBase::slot_col_clicked ), id ) );
+        column->signal_clicked().connect( sigc::bind( sigc::mem_fun( *this, &BoardViewBase::slot_col_clicked ), id ) );
         // 列の幅が変わったらセッション情報に記憶する
         column->connect_property_changed( "width", sigc::mem_fun( *this, &BoardViewBase::save_column_width ) );
 
@@ -874,8 +891,8 @@ void BoardViewBase::exec_sort()
         m_sortmode = SORTMODE_ASCEND;
     }
 
-    m_liststore->set_sort_column( -2, Gtk::SORT_ASCENDING );
-    m_liststore->set_sort_column( m_col, Gtk::SORT_ASCENDING );
+    m_liststore->set_sort_column( -2, JDLIB::compat::SortType::ASCENDING );
+    m_liststore->set_sort_column( m_col, JDLIB::compat::SortType::ASCENDING );
 }
 
 
@@ -1437,7 +1454,7 @@ bool BoardViewBase::operate_view( const int control )
         case CONTROL::AppendFavorite:
         {
             SKELETON::MsgDiag mdiag( get_parent_win(), "板と選択中のスレのどちらを登録しますか？", false,
-                                     Gtk::MESSAGE_QUESTION, Gtk::BUTTONS_CANCEL );
+                                     JDLIB::compat::MessageType::QUESTION, JDLIB::compat::ButtonsType::CANCEL );
 
             mdiag.add_button( "板を登録(_B)", 0xB0A );
             mdiag.add_button( "スレを登録(_T)", 0xEAD );
@@ -1521,10 +1538,10 @@ bool BoardViewBase::operate_view( const int control )
                 SKELETON::MsgCheckDiag mdiag( get_parent_win(),
                                               "選択した行のログを削除しますか？",
                                               "今後表示しない(常に削除)(_D)",
-                                              Gtk::MESSAGE_QUESTION, Gtk::BUTTONS_YES_NO );
+                                              JDLIB::compat::MessageType::QUESTION, JDLIB::compat::ButtonsType::YES_NO );
                 mdiag.set_title( "削除確認" );
                 const int ret = mdiag.run();
-                if( ret != Gtk::RESPONSE_YES ) return true;
+                if( ret != JDLIB::compat::ResponseType::YES ) return true;
                 if( mdiag.get_chkbutton().get_active() ) CONFIG::set_show_deldiag( false );
             }
 
@@ -1732,7 +1749,7 @@ void BoardViewBase::activate_act_before_popupmenu( const std::string& url )
     Glib::RefPtr<Gio::SimpleAction> act;
 
     // dat 保存
-    act = Glib::RefPtr<Gio::SimpleAction>::cast_dynamic( m_action_group->lookup_action( "SaveDat" ) );
+    act = JDLIB::compat::dynamic_pointer_cast<Gio::SimpleAction>( m_action_group->lookup_action( "SaveDat" ) );
     if( act ){
 
         act->set_enabled( false );
@@ -1761,6 +1778,8 @@ void BoardViewBase::activate_act_before_popupmenu( const std::string& url )
 //
 // SKELETON::View::show_popupmenu() を参照すること
 //
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#ifndef USE_GTKMM4
 Gtk::Menu* BoardViewBase::get_popupmenu( const std::string& url )
 {
     // 削除サブメニュー
@@ -1789,6 +1808,7 @@ Gtk::Menu* BoardViewBase::get_popupmenu( const std::string& url )
         return &m_popup_menu_mul;
     }
 }
+#endif
 
 
 //
@@ -2033,6 +2053,7 @@ void BoardViewBase::update_row_common( const Gtk::TreeModel::Row& row )
 }
 
 
+#ifndef USE_GTKMM4
 //
 // マウスボタン押した
 //
@@ -2222,6 +2243,7 @@ bool BoardViewBase::slot_scroll_event( GdkEventScroll* event )
     m_treeview.wheelscroll( event );
     return true;
 }
+#endif // USE_GTKMM4
 
 
 //
@@ -2275,6 +2297,7 @@ bool BoardViewBase::slot_query_tooltip( int x, int y, bool keyboard_tooltip,
 //
 // D&Dで受信側がデータ送信を要求してきた
 //
+#ifndef USE_GTKMM4
 void BoardViewBase::slot_drag_data_get( const Glib::RefPtr<Gdk::DragContext>& context,
                                         Gtk::SelectionData& selection_data, guint info, guint time )
 {
@@ -2285,6 +2308,7 @@ void BoardViewBase::slot_drag_data_get( const Glib::RefPtr<Gdk::DragContext>& co
     set_article_to_buffer();
     selection_data.set( m_treeview.get_dndtarget(), get_url_board() );
 }
+#endif
 
 
 //
@@ -2445,9 +2469,9 @@ void BoardViewBase::slot_copy_title_url()
 //
 void BoardViewBase::slot_select_all()
 {
-    SKELETON::MsgDiag mdiag( get_parent_win(), "全ての行を選択しますか？", false, Gtk::MESSAGE_QUESTION, Gtk::BUTTONS_YES_NO );
-    mdiag.set_default_response( Gtk::RESPONSE_NO );
-    if( mdiag.run() != Gtk::RESPONSE_YES ) return;
+    SKELETON::MsgDiag mdiag( get_parent_win(), "全ての行を選択しますか？", false, JDLIB::compat::MessageType::QUESTION, JDLIB::compat::ButtonsType::YES_NO );
+    mdiag.set_default_response( JDLIB::compat::ResponseType::NO );
+    if( mdiag.run() != JDLIB::compat::ResponseType::YES ) return;
 
     m_treeview.get_selection()->select_all();
 }
@@ -2495,9 +2519,9 @@ bool BoardViewBase::open_row( const Gtk::TreePath& path, const bool tab, const b
         if( DBTREE::article_status( url_target ) & STATUS_OLD ){
             SKELETON::MsgDiag mdiag( get_parent_win(),
                                      "DAT落ちしています。\n\nログが消える恐れがあります。実行しますか？",
-                                     false, Gtk::MESSAGE_QUESTION, Gtk::BUTTONS_YES_NO );
-            mdiag.set_default_response( Gtk::RESPONSE_NO );
-            if( mdiag.run() != Gtk::RESPONSE_YES ) return false;
+                                     false, JDLIB::compat::MessageType::QUESTION, JDLIB::compat::ButtonsType::YES_NO );
+            mdiag.set_default_response( JDLIB::compat::ResponseType::NO );
+            if( mdiag.run() != JDLIB::compat::ResponseType::YES ) return false;
         }
 
         mode = "reget";
@@ -2544,9 +2568,9 @@ void BoardViewBase::open_selected_rows( const bool reget )
             if( art->get_status() & STATUS_OLD ){
                 SKELETON::MsgDiag mdiag( get_parent_win(),
                                          "DAT落ちしているスレを含んでいます。\n\nログが消える恐れがあります。実行しますか？",
-                                         false, Gtk::MESSAGE_QUESTION, Gtk::BUTTONS_YES_NO );
-                mdiag.set_default_response( Gtk::RESPONSE_NO );
-                if( mdiag.run() != Gtk::RESPONSE_YES ) return;
+                                         false, JDLIB::compat::MessageType::QUESTION, JDLIB::compat::ButtonsType::YES_NO );
+                mdiag.set_default_response( JDLIB::compat::ResponseType::NO );
+                if( mdiag.run() != JDLIB::compat::ResponseType::YES ) return;
 
                 break;
             }
@@ -2855,12 +2879,12 @@ void BoardViewBase::slot_save_dat()
 
     // 複数のdatを保存
 
-    int overwrite = Gtk::RESPONSE_NO;
+    int overwrite = JDLIB::compat::ResponseType::NO;
 
     // ディレクトリ選択
-    SKELETON::FileDiag diag( get_parent_win(), "保存先選択", Gtk::FILE_CHOOSER_ACTION_SELECT_FOLDER );
+    SKELETON::FileDiag diag( get_parent_win(), "保存先選択", JDLIB::compat::FileChooser::Action::SELECT_FOLDER );
     diag.set_current_folder( SESSION::get_dir_dat() );
-    if( diag.run() != Gtk::RESPONSE_ACCEPT ) return;
+    if( diag.run() != JDLIB::compat::ResponseType::ACCEPT ) return;
 
     diag.hide();
 
@@ -2928,7 +2952,7 @@ void BoardViewBase::slot_save_dat()
                             break;
 
                             // 名前変更
-                        case Gtk::RESPONSE_YES:
+                        case JDLIB::compat::ResponseType::YES:
                             if( ! art->save_dat( path_to ) ) continue;
                             [[fallthrough]];
 

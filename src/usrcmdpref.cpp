@@ -26,10 +26,10 @@ using namespace CORE;
 
 UsrCmdDiag::UsrCmdDiag( Gtk::Window* parent, const Glib::ustring& name, const Glib::ustring& cmd )
     : SKELETON::PrefDiag( parent, "" )
-    , m_vbox{ Gtk::ORIENTATION_VERTICAL, 0 }
-    , m_label_name( "コマンド名", Gtk::ALIGN_START )
-    , m_hbox_cmd{ Gtk::ORIENTATION_HORIZONTAL, 0 }
-    , m_label_cmd( "実行するコマンド", Gtk::ALIGN_START )
+    , m_vbox{ JDLIB::compat::Orientation::VERTICAL, 0 }
+    , m_label_name( "コマンド名", JDLIB::compat::Align::START )
+    , m_hbox_cmd{ JDLIB::compat::Orientation::HORIZONTAL, 0 }
+    , m_label_cmd( "実行するコマンド", JDLIB::compat::Align::START )
     , m_button_manual( "オンラインマニュアルの置換文字一覧を表示" )
 {
     resize( 640, 1 );
@@ -44,7 +44,7 @@ UsrCmdDiag::UsrCmdDiag( Gtk::Window* parent, const Glib::ustring& name, const Gl
     JDLIB::compat::box_append_shrink( m_vbox, m_entry_name );
 
     JDLIB::compat::box_append_shrink( m_hbox_cmd, m_label_cmd );
-    auto* spacer = Gtk::make_managed<Gtk::Box>( Gtk::ORIENTATION_HORIZONTAL, 0 );
+    auto* spacer = Gtk::make_managed<Gtk::Box>( JDLIB::compat::Orientation::HORIZONTAL, 0 );
     JDLIB::compat::box_append_expand( m_hbox_cmd, *spacer );
     JDLIB::compat::box_append_shrink( m_hbox_cmd, m_button_manual );
     JDLIB::compat::box_append_shrink( m_vbox, m_hbox_cmd );
@@ -57,7 +57,9 @@ UsrCmdDiag::UsrCmdDiag( Gtk::Window* parent, const Glib::ustring& name, const Gl
     set_activate_entry( m_entry_cmd );
 
     set_title( "ユーザコマンド設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -82,13 +84,19 @@ UsrCmdPref::UsrCmdPref( Gtk::Window* parent, const std::string& url )
     m_treeview.set_size_request( 640, 400 );
     m_treeview.signal_row_activated().connect( sigc::mem_fun( *this, &UsrCmdPref::slot_row_activated ) );
 
+#ifndef USE_GTKMM4
+    // TODO: GTK4 [Mouse] Gtk::GestureClick を追加して signal_pressed に接続し、必要に応じてジェスチャーを CLAIMED にしてイベント伝播を制御する。
     m_treeview.sig_button_press().connect( sigc::mem_fun(*this, &UsrCmdPref::slot_button_press ) );
+    // TODO: GTK4 [Mouse] 同じ Gtk::GestureClick の signal_released に接続し、クリック終了時の処理を移行する。
     m_treeview.sig_button_release().connect( sigc::mem_fun(*this, &UsrCmdPref::slot_button_release ) );
+    // TODO: GTK4 [Key] Gtk::EventControllerKey を追加して signal_key_pressed に接続し、キー値・修飾キーの処理を変更する。
     m_treeview.sig_key_press().connect( sigc::mem_fun(*this, &UsrCmdPref::slot_key_press ) );
+    // TODO: GTK4 [Key] 同じ Gtk::EventControllerKey の signal_key_released に接続する。
     m_treeview.sig_key_release().connect( sigc::mem_fun(*this, &UsrCmdPref::slot_key_release ) );
+#endif
 
     m_scrollwin.add( m_treeview );
-    m_scrollwin.set_policy( Gtk::POLICY_AUTOMATIC, Gtk::POLICY_ALWAYS );
+    m_scrollwin.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::ALWAYS );
     m_scrollwin.set_size_request( 640, 400 );
 
     get_content_area()->set_spacing( 8 );
@@ -107,6 +115,8 @@ UsrCmdPref::UsrCmdPref( Gtk::Window* parent, const std::string& url )
     m_action_group->add_action( "Delete", sigc::mem_fun( *this, &UsrCmdPref::slot_delete ) );
     m_treeview.insert_action_group( "usrcmd", m_action_group );
 
+    // TODO: GTK4 [Menu] Gio::MenuModel の構築処理を GTK4 でも利用できるようにし、Gtk::PopoverMenu で編集メニューを実装する。
+#ifndef USE_GTKMM4
     auto gmenu = Gio::Menu::create();
     gmenu->append( "新規コマンド(_C)", "usrcmd.NewCmd" );
     gmenu->append( "名前変更(_R)", "usrcmd.Rename" );
@@ -117,10 +127,13 @@ UsrCmdPref::UsrCmdPref( Gtk::Window* parent, const std::string& url )
     gmenu->append_submenu( "削除(_D)", submenu );
     m_treeview_menu.bind_model( gmenu, true );
     m_treeview_menu.attach_to_widget( m_treeview );
+#endif
 
     m_treeview.xml2tree( CORE::get_usrcmd_manager()->xml_document(), m_treestore, ROOT_NODE_NAME_USRCMD );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     set_title( "ユーザコマンド設定" );
 }
@@ -143,6 +156,7 @@ void UsrCmdPref::slot_ok_clicked()
 }
 
 
+#ifndef USE_GTKMM4
 //
 // マウスボタン押した
 //
@@ -217,6 +231,7 @@ bool UsrCmdPref::slot_key_release( GdkEventKey* event )
 
     return true;
 }
+#endif // USE_GTKMM4
 
 
 // ポップアップメニュー表示
@@ -226,7 +241,7 @@ void UsrCmdPref::show_popupmenu()
     const bool multi_selected{ list_it.size() > 1 };
 
     auto get_action = [this]( const char* name ) {
-        return Glib::RefPtr<Gio::SimpleAction>::cast_dynamic( m_action_group->lookup_action( name ) );
+        return JDLIB::compat::dynamic_pointer_cast<Gio::SimpleAction>( m_action_group->lookup_action( name ) );
     };
     get_action( "NewCmd" )->set_enabled( ! multi_selected );
     get_action( "NewDir" )->set_enabled( ! multi_selected );
@@ -246,8 +261,10 @@ void UsrCmdPref::show_popupmenu()
         act_delete->set_enabled( true );
     }
 
+#ifndef USE_GTKMM4
     // Specify the current event by nullptr.
     m_treeview_menu.popup_at_pointer( nullptr );
+#endif
 }
 
 
@@ -255,7 +272,7 @@ void UsrCmdPref::show_popupmenu()
 void UsrCmdPref::slot_newcmd()
 {
     UsrCmdDiag diag( this, "", "" );
-    if( diag.run() == Gtk::RESPONSE_OK ){
+    if( diag.run() == JDLIB::compat::ResponseType::OK ){
 
         if( diag.get_name().empty() || diag.get_cmd().empty() ) return;
 
@@ -317,8 +334,8 @@ void UsrCmdPref::slot_newsepa()
 //
 void UsrCmdPref::delete_row()
 {
-    SKELETON::MsgDiag mdiag( nullptr, "削除しますか？", false, Gtk::MESSAGE_QUESTION, Gtk::BUTTONS_YES_NO );
-    if( mdiag.run() != Gtk::RESPONSE_YES ) return;
+    SKELETON::MsgDiag mdiag( nullptr, "削除しますか？", false, JDLIB::compat::MessageType::QUESTION, JDLIB::compat::ButtonsType::YES_NO );
+    if( mdiag.run() != JDLIB::compat::ResponseType::YES ) return;
 
     slot_delete();
 }
@@ -348,7 +365,7 @@ void UsrCmdPref::slot_row_activated( const Gtk::TreeModel::Path& path, Gtk::Tree
     if( row[ m_columns.m_type ] != TYPE_USRCMD ) return;
 
     UsrCmdDiag diag( this, row[ m_columns.m_name ], row[ m_columns.m_data ] );
-    if( diag.run() == Gtk::RESPONSE_OK ){
+    if( diag.run() == JDLIB::compat::ResponseType::OK ){
         row[ m_columns.m_name ] = diag.get_name();
         row[ m_columns.m_data ] = diag.get_cmd();
         static_cast<void>( row ); // cppcheck: unreadVariable

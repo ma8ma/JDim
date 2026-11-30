@@ -32,7 +32,9 @@ namespace SKELETON
             }
 
             add( m_img );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
         }
 
         int get_img_width() const { return m_pixbuf->get_width(); }

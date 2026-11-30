@@ -13,13 +13,15 @@ using namespace SKELETON;
 
 TabSwitchButton::TabSwitchButton( DragableNoteBook* )
     : Gtk::Notebook()
-    , m_vbox{ Gtk::ORIENTATION_VERTICAL, 0 }
+    , m_vbox{ JDLIB::compat::Orientation::VERTICAL, 0 }
 {
     set_border_width( 0 );
 
     m_arrow.set_from_icon_name( "pan-down-symbolic", Gtk::ICON_SIZE_SMALL_TOOLBAR );
     m_button.add( m_arrow );
+#ifndef USE_GTKMM4
     m_button.show_all_children();
+#endif
     m_button.set_relief( Gtk::RELIEF_NONE );
     m_button.set_focus_on_click( false );
 
@@ -40,7 +42,9 @@ void TabSwitchButton::show_button()
 {
     if( m_shown ) return;
     append_page( m_vbox );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
     m_shown = true;
 }
 
