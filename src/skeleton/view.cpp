@@ -286,11 +286,13 @@ std::string View::get_color() const
 }
 
 
+#ifndef USE_GTKMM4
 /** @brief 最小の幅と自然な幅の初期値を取得する
  *
  * @param[out] minimum_width ウィジェットの最小の幅
  * @param[out] natural_width ウィジェットの自然な幅
  */
+// TODO: GTK4 [Size] Gtk::Widget::measure_vfunc() に移行し、Gtk::Orientation に応じて幅と高さを返す。
 void View::get_preferred_width_vfunc( int& minimum_width, int& natural_width ) const
 {
     minimum_width = 0;
@@ -308,3 +310,4 @@ void View::get_preferred_height_vfunc( int& minimum_height, int& natural_height 
     minimum_height = 0;
     natural_height = height_client();
 }
+#endif // USE_GTKMM4
