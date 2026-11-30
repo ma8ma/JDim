@@ -111,7 +111,9 @@ HistorySubMenu::HistorySubMenu( const std::string& url_history )
     item->signal_activate().connect( sigc::mem_fun( *this, &HistorySubMenu::slot_show_property ) );
     m_popupmenu.append( *item );
 
+#ifndef USE_GTKMM4
     m_popupmenu.show_all_children();
+#endif
 }
 
 

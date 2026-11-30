@@ -234,7 +234,9 @@ void MessageToolBar::pack_buttons()
     }
 
     set_relief();
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }    
 
 
@@ -312,5 +314,7 @@ void MessageToolBarPreview::pack_buttons()
     }
 
     set_relief();
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }    

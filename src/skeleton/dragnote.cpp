@@ -59,7 +59,9 @@ DragableNoteBook::DragableNoteBook()
     JDLIB::compat::box_append_shrink( *this, m_notebook_toolbar );
     JDLIB::compat::box_append_expand( *this, m_notebook_view );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

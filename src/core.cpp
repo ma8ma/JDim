@@ -364,8 +364,8 @@ void Core::run( const bool init, const bool skip_setupdiag )
     m_win_main.signal_focus_out_event().connect( sigc::mem_fun(*this, &Core::slot_focus_out_event ) );
     // TODO: GTK4 [Focus] 同じ Gtk::EventControllerFocus の signal_enter に移行し、メインウィンドウのフォーカス取得時の処理を移行する。
     m_win_main.signal_focus_in_event().connect( sigc::mem_fun(*this, &Core::slot_focus_in_event ) );
-#endif
     m_win_main.show_all_children();
+#endif
 
     // 各管理クラスが開いていたURLを復元
     core_set_command( "restore_views" );
@@ -3273,7 +3273,9 @@ void Core::show_imagetab()
         JDLIB::compat::box_append_shrink( m_vbox_article, IMAGE::get_admin()->tab() );
         m_vbox_article.reorder_child( IMAGE::get_admin()->tab(), pos );
 
+#ifndef USE_GTKMM4
         m_win_main.show_all_children();
+#endif
         m_imagetab_shown = true;
     }
 }
@@ -3288,7 +3290,9 @@ void Core::hide_imagetab()
 
         m_vbox_article.remove( IMAGE::get_admin()->tab() );
 
+#ifndef USE_GTKMM4
         m_win_main.show_all_children();
+#endif
         m_imagetab_shown = false;
     }
 }

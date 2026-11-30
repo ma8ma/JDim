@@ -294,7 +294,9 @@ namespace CORE
             JDLIB::compat::box_append_expand( *get_content_area(), m_notebook );
 
             set_title( "パスワード設定" );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
             set_default_size( 450, -1 );
         }
 

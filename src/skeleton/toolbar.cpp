@@ -118,7 +118,9 @@ void ToolBar::show_toolbar()
         JDLIB::compat::box_append_shrink( *this, m_buttonbar );
         if( m_searchbar_packed ) JDLIB::compat::box_append_shrink( *this, *m_searchbar );
 
+#ifndef USE_GTKMM4
         show_all_children();
+#endif
         set_relief();
 
         m_buttonbar_packed = true;
@@ -129,7 +131,9 @@ void ToolBar::show_toolbar()
 
         JDLIB::compat::box_append_shrink( *this, *m_searchbar );
 
+#ifndef USE_GTKMM4
         show_all_children();
+#endif
         set_relief();
 
         m_searchbar_packed = true;
@@ -155,7 +159,9 @@ void ToolBar::close_buttonbar()
 
         remove( m_buttonbar );
 
+#ifndef USE_GTKMM4
         show_all_children();
+#endif
         m_buttonbar_packed = false;
     }
 }
@@ -370,7 +376,9 @@ void ToolBar::close_searchbar()
 
         remove( *m_searchbar );
 
+#ifndef USE_GTKMM4
         show_all_children();
+#endif
         m_searchbar_packed = false;
 
         m_admin->set_command( "focus_current_view" );

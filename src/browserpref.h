@@ -75,7 +75,9 @@ namespace CORE
             set_activate_entry( m_entry_browser );
 
             set_title( "Webブラウザ設定" );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
             resize( 400, 100 );
         }
     };

@@ -65,7 +65,9 @@ void TabLabel::set_id_icon( const int id )
         m_hbox.set_spacing( SPACING_LABEL );
         JDLIB::compat::box_append_shrink( m_hbox, *m_image );
         JDLIB::compat::box_append_shrink( m_hbox, m_label );
+#ifndef USE_GTKMM4
         show_all_children();
+#endif
     }
 
 #ifdef _DEBUG

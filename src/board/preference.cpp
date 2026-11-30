@@ -598,7 +598,9 @@ Preferences::Preferences( Gtk::Window* parent, const std::string& url, const std
     set_title( "「" + DBTREE::board_name( get_url() ) + "」のプロパティ" );
     // ウインドウの自然なサイズを設定するがディスプレイに合わせて調整される
     set_default_size( 850, 750 );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     if( command == "show_localrule" ) m_notebook.set_current_page( page_localrule );
     else if( command == "show_abone_article" ) m_notebook.set_current_page( page_abone_article );

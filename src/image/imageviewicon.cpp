@@ -164,7 +164,9 @@ void ImageViewIcon::show_view()
 
         set_imagearea( Gtk::manage( new ImageAreaIcon( get_url() ) ) );
         get_imagearea()->show_image();
+#ifndef USE_GTKMM4
         show_all_children();
+#endif
     }
 }
 

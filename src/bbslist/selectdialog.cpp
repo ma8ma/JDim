@@ -103,7 +103,9 @@ SelectListDialog::SelectListDialog( Gtk::Window* parent, const std::string& url,
 
     set_default_response( JDLIB::compat::ResponseType::OK );
     grab_ok();
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -156,7 +158,9 @@ void SelectListDialog::slot_show_tree()
         JDLIB::compat::box_append_expand( *get_content_area(), *m_selectview );
         m_selectview->set_size_request( -1, SELECTDIAG_TREEHEIGHT );
         m_selectview->focus_view();
+#ifndef USE_GTKMM4
         show_all_children();
+#endif
     }
     else if( m_selectview ){
         get_content_area()->remove( *m_selectview );

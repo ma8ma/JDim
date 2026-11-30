@@ -318,7 +318,9 @@ void ImageViewPopup::show_view_impl()
         set_height_client( height_client() + margin*2 + border_width*2 );
     }
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

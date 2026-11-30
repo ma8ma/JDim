@@ -80,7 +80,9 @@ JDWindow::JDWindow( const bool fold_when_focusout, const bool need_mginfo )
     m_mginfo.set_width_chars( MGINFO_CHARS );
     m_mginfo.set_xalign( 0 );
 
+#ifndef USE_GTKMM4
     m_statbar.show_all_children();
+#endif
 
     add( m_vbox );
 
@@ -359,11 +361,15 @@ void JDWindow::pack_remove_start( bool unpack, Widget& child, bool expand, bool 
 {
     if( m_fold_when_focusout ){
         m_vbox_view->pack_remove_start( unpack, child, expand, fill, padding );
+#ifndef USE_GTKMM4
         if( ! unpack ) m_vbox_view->show_all_children();
+#endif
     }
     else{
         m_vbox.pack_remove_start( unpack, child, expand, fill, padding );
+#ifndef USE_GTKMM4
         if( ! unpack ) m_vbox.show_all_children();
+#endif
     }
 }
 

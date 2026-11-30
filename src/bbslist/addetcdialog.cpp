@@ -86,7 +86,9 @@ AddEtcDialog::AddEtcDialog( const bool move, const std::string& url, const std::
         set_title( "外部板追加" );
     }
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -143,5 +145,7 @@ AddEtcBBSMenuDialog::AddEtcBBSMenuDialog( Gtk::Window* parent, const bool edit,
 
     set_title( edit ? "外部BBSMENU編集" : "外部BBSMENU追加" );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }

@@ -27,7 +27,9 @@ namespace SKELETON
             add_button( g_dgettext( GTK_DOMAIN, "_OK" ), JDLIB::compat::ResponseType::OK );
             JDLIB::compat::box_append_expand( *get_content_area(), m_edit );
             set_title( title );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
 
         }
 

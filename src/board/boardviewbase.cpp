@@ -117,7 +117,9 @@ BoardViewBase::BoardViewBase( const std::string& url, const bool show_col_board 
     m_scrwin.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::ALWAYS );
 
     JDLIB::compat::box_append_expand( *this, m_scrwin );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     // ツリービュー設定
     m_liststore = Gtk::ListStore::create( m_columns );

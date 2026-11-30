@@ -46,7 +46,9 @@ InputDiag::InputDiag( Gtk::Window* parent, const std::string& url,
 
     JDLIB::compat::box_append_expand( *get_content_area(), m_label );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -321,7 +323,9 @@ MouseKeyDiag::MouseKeyDiag( Gtk::Window* parent, const std::string& url,
     JDLIB::compat::box_append_shrink( *get_content_area(), m_label );
     JDLIB::compat::box_append_expand( *get_content_area(), m_hbox );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
     set_title( CONTROL::get_label( m_id ) + " ( " + CONTROL::get_mode_label( m_controlmode ) + " )" );
 
     // キー設定をスペース毎に区切って行を作成
@@ -585,7 +589,9 @@ MouseKeyPref::MouseKeyPref( Gtk::Window* parent, const std::string& url, const s
     JDLIB::compat::box_append_expand( *get_content_area(), m_scrollwin );
     JDLIB::compat::box_append_shrink( *get_content_area(), m_hbox );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
     set_title( target + "設定" );
 }
 

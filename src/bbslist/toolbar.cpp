@@ -120,7 +120,9 @@ void BBSListToolBar::pack_buttons()
     }
 
     set_relief();
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -265,5 +267,7 @@ void EditListToolBar::pack_buttons()
     JDLIB::compat::box_append_shrink( get_buttonbar(), *get_button_close() );
 
     set_relief();
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }

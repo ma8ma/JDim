@@ -258,7 +258,9 @@ namespace CORE
             // 2ch読み込み用設定にある label のテキストを wrap するためダイアログのサイズを設定しておく
             // 実際はウィジェットの最小サイズを考慮した大きさになる
             set_default_size( 100, 100 );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
         }
 
         ~ProxyPref() noexcept override = default;

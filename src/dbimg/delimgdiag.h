@@ -121,7 +121,9 @@ namespace DBIMG
             set_activate_entry( m_frame_abone.get_spin() );
 
             set_title( "画像キャッシュの消去" );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
         }
 
         ~DelImgDiag() noexcept override = default;

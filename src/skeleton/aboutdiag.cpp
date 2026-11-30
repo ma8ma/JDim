@@ -146,7 +146,9 @@ void AboutDiag::init()
 
     JDLIB::compat::box_append_expand( *get_content_area(), m_notebook, MARGIN );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     // バージョンの文字列の長さが短い( x.x.x-YYMMDD )と
     // ウィンドウの幅が狭すぎるので"幅/高さ"いずれかの大

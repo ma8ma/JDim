@@ -56,7 +56,9 @@ LinkFilterDiag::LinkFilterDiag( Gtk::Window* parent, const std::string& url, con
     JDLIB::compat::box_append_expand( *get_content_area(), m_vbox );
 
     set_title( "フィルタ設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 void LinkFilterDiag::slot_show_manual()
@@ -139,7 +141,9 @@ LinkFilterPref::LinkFilterPref( Gtk::Window* parent, const std::string& url )
     JDLIB::compat::box_append_shrink( *get_content_area(), m_label );
     JDLIB::compat::box_append_expand( *get_content_area(), m_hbox );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
     set_title( "リンクフィルタ設定" );
 
     append_rows();

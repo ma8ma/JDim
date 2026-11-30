@@ -57,7 +57,9 @@ UsrCmdDiag::UsrCmdDiag( Gtk::Window* parent, const Glib::ustring& name, const Gl
     set_activate_entry( m_entry_cmd );
 
     set_title( "ユーザコマンド設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -129,7 +131,9 @@ UsrCmdPref::UsrCmdPref( Gtk::Window* parent, const std::string& url )
 
     m_treeview.xml2tree( CORE::get_usrcmd_manager()->xml_document(), m_treestore, ROOT_NODE_NAME_USRCMD );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     set_title( "ユーザコマンド設定" );
 }

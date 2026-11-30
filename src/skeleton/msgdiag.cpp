@@ -177,7 +177,9 @@ MsgCheckDiag::MsgCheckDiag( Gtk::Window* parent,
         }
     }
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

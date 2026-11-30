@@ -36,7 +36,9 @@ MessageWin::MessageWin( Gtk::Widget& widget )
 
     if( ! CONFIG::get_fold_message() ) set_transient_for( *CORE::get_mainwindow() );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

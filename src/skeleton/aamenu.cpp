@@ -38,7 +38,9 @@ AAMenu::AAMenu( Gtk::Window& parent )
     m_popup.set_transient_for( m_parent );
     m_popup.sig_configured().connect( sigc::mem_fun( *this, &AAMenu::slot_configured_popup ) );
     m_popup.add( m_textview );
+#ifndef USE_GTKMM4
     m_popup.show_all_children();
+#endif
 
     create_popupmenu();
 }
@@ -112,7 +114,9 @@ void AAMenu::create_popupmenu()
 
     for( int i = 0 ; i < CORE::get_aamanager()->get_size() ; ++i ) create_menuitem( this, i );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

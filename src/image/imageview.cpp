@@ -335,7 +335,9 @@ void ImageViewMain::show_view()
         set_label();
     }
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

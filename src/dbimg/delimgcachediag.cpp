@@ -39,7 +39,9 @@ DelImgCacheDiag::DelImgCacheDiag()
     get_content_area()->set_spacing( mrg );
     set_border_width( mrg );
     JDLIB::compat::box_append_shrink( *get_content_area(), m_label );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

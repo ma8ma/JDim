@@ -87,7 +87,9 @@ ImageAdmin::ImageAdmin( const std::string& url )
     JDLIB::compat::box_append_expand( m_tab, m_scrwin );
     JDLIB::compat::box_append_shrink( m_tab, m_left );
     JDLIB::compat::box_append_shrink( m_tab, m_right );
+#ifndef USE_GTKMM4
     m_tab.show_all_children();
+#endif
 }
 
 
@@ -362,7 +364,9 @@ void ImageAdmin::open_view( const COMMAND_ARGS& command )
             icon->set_size_request( ICON_SIZE ,  ICON_SIZE );
             icon->show_view();
             JDLIB::compat::box_append_shrink( m_iconbox, *icon );
+#ifndef USE_GTKMM4
             m_iconbox.show_all_children();
+#endif
         }
 
         // view作成

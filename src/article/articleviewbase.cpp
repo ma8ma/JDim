@@ -168,7 +168,9 @@ void ArticleViewBase::setup_view()
     JDLIB::compat::box_append_expand( *this, *m_drawarea );
     setup_action();
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

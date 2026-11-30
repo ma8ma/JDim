@@ -108,7 +108,9 @@ void AboutConfig::pack_widgets()
     JDLIB::compat::box_append_expand( *get_content_area(), m_scrollwin );
 
     set_title( "about:config 高度な設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     append_rows();
 }

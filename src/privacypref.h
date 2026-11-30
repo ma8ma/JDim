@@ -79,7 +79,9 @@ namespace CORE
             JDLIB::compat::box_append_shrink( *get_content_area(), m_vbox );
 
             set_title( "プライバシー情報の消去" );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
         }
 
         ~PrivacyPref() noexcept override = default;

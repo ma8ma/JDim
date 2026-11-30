@@ -23,7 +23,9 @@ OpenURLDialog::OpenURLDialog( const std::string& url )
     resize( 600, 1 );
 
     set_default_response( JDLIB::compat::ResponseType::OK );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     m_label_url.grab_focus();
 }

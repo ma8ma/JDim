@@ -866,7 +866,9 @@ void CORE::Core::setup_menubar()
     // 最近閉じた画像履歴
     submenu->append( *HISTORY::get_history_manager()->get_menu_closeimg() );
 
+#ifndef USE_GTKMM4
     submenu->show_all_children();
+#endif
 
     // メニューにショートカットキーやマウスジェスチャを表示
     for( auto&& widget : items ) {

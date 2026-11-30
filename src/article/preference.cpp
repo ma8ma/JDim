@@ -292,7 +292,9 @@ Preferences::Preferences( Gtk::Window* parent, const std::string& url, const std
     JDLIB::compat::box_append_expand( *get_content_area(), m_notebook );
     set_title( "「" + MISC::to_plain( DBTREE::article_modified_subject( get_url() ) ) + "」のプロパティ" );
     resize( 600, 400 );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     if( command == "show_abone" ) m_notebook.set_current_page( page_abone );
 }

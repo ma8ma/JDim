@@ -30,7 +30,9 @@ AboutConfigDiagStr::AboutConfigDiagStr( Gtk::Window* parent, std::string* value,
     set_activate_entry( m_entry );
 
     set_title( "文字列設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -70,7 +72,9 @@ AboutConfigDiagInt::AboutConfigDiagInt( Gtk::Window* parent, int* value, const i
     set_activate_entry( m_entry );
 
     set_title( "整数値設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -115,7 +119,9 @@ AboutConfigDiagBool::AboutConfigDiagBool( Gtk::Window* parent, bool* value, cons
     JDLIB::compat::box_append_expand( *get_content_area(), m_hbox );
 
     set_title( "真偽値設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

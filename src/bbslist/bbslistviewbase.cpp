@@ -83,7 +83,9 @@ BBSListViewBase::BBSListViewBase( const std::string& url, const std::string& arg
     m_scrwin.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::AUTOMATIC );
 
     JDLIB::compat::box_append_expand( *this, m_scrwin );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     m_treestore = Gtk::TreeStore::create( m_columns );
 

@@ -516,7 +516,9 @@ void EditTextView::on_populate_popup( Gtk::Menu* menu )
         menu->prepend( *menuitem );
     }
 
+#ifndef USE_GTKMM4
     menu->show_all_children();
+#endif
 
     Gtk::TextView::on_populate_popup( menu );
 }
@@ -816,7 +818,9 @@ EditView::EditView()
     auto context = m_textview.get_style_context();
     context->add_class( s_css_classname );
     context->add_provider( m_provider, GTK_STYLE_PROVIDER_PRIORITY_APPLICATION );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

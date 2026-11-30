@@ -67,7 +67,9 @@ public:
         JDLIB::compat::box_append_expand( *get_content_area(), m_vbox );
 
         set_title( "テキスト入力" );
+#ifndef USE_GTKMM4
         show_all_children();
+#endif
     }
 
     Glib::ustring get_text() const { return m_entry.get_text(); }

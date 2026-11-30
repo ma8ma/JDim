@@ -198,7 +198,9 @@ FontColorPref::FontColorPref( Gtk::Window* parent, const std::string& url )
     set_title( "フォントと色の詳細設定" );
     // ウインドウの自然なサイズを設定するがディスプレイに合わせて調整される
     set_default_size( 670, 590 );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

@@ -157,7 +157,9 @@ Preferences::Preferences( Gtk::Window* parent, const std::string& url )
     JDLIB::compat::box_append_expand( *get_content_area(), m_grid_info );
     JDLIB::compat::box_append_shrink( *get_content_area(), m_check_protect );
     set_default_size( 700, 400 );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

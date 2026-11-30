@@ -75,7 +75,9 @@ LivePref::LivePref( Gtk::Window* parent, const std::string& url )
     JDLIB::compat::box_append_shrink( *get_content_area(), m_grid );
 
     set_title( "実況設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

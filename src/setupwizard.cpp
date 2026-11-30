@@ -386,7 +386,9 @@ SetupWizard::SetupWizard()
     JDLIB::compat::box_append_shrink( *get_content_area(), *hbox );
 #endif
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

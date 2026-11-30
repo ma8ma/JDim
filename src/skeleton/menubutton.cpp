@@ -59,7 +59,9 @@ MenuButton::MenuButton( const bool show_arrow, Gtk::Widget* label, bool expand, 
 #endif
 
     add( *hbox );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 
     // メニュー項目作成
     // Gtk::Action と Gtk::ActionGroup は GTK4 で廃止予定のため、

@@ -40,7 +40,9 @@ void BoardToolBar::pack_buttons()
     else pack_search_toolbar();
 
     set_relief();
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 void BoardToolBar::pack_toolbar()

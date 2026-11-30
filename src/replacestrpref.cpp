@@ -87,7 +87,9 @@ ReplaceStrDiag::ReplaceStrDiag( Gtk::Window* parent, ReplaceStrCondition conditi
     JDLIB::compat::box_append_shrink( *get_content_area(), m_grid_entry );
 
     set_title( "置換条件設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -246,7 +248,9 @@ ReplaceStrPref::ReplaceStrPref( Gtk::Window* parent, const std::string& url )
     JDLIB::compat::box_append_shrink( *get_content_area(), m_grid_head );
     JDLIB::compat::box_append_expand( *get_content_area(), m_hbox );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
     m_treeview.grab_focus();
     set_title( "文字列置換設定" );
 

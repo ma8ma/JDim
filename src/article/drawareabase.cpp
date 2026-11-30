@@ -228,7 +228,9 @@ void DrawAreaBase::setup( const bool show_abone, const bool show_scrbar, const b
     // スクロールバー作成
     if( show_scrbar ) create_scrbar();
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -308,7 +310,9 @@ void DrawAreaBase::create_scrbar()
 
     m_vscrbar->get_adjustment()->signal_value_changed().connect( sigc::mem_fun( *this, &DrawAreaBase::slot_change_adjust ) );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

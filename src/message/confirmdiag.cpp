@@ -28,7 +28,9 @@ ConfirmDiag::ConfirmDiag( const std::string& url, const std::string& message )
     JDLIB::compat::box_append_shrink( *get_content_area(), *hbox );
 
     set_title( "投稿確認" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
     grab_ok();
 }
 

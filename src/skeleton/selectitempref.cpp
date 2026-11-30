@@ -162,7 +162,9 @@ void SelectItemPref::pack_widgets()
     get_content_area()->set_spacing( 8 );
     JDLIB::compat::box_append_expand( *get_content_area(), m_hbox );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
