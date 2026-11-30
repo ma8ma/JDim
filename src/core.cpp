@@ -350,8 +350,10 @@ void Core::run( const bool init, const bool skip_setupdiag )
     m_win_main.pack_remove_start( false, m_win_main.get_statbar(), false, false );
 
     // メインウインドウの show_all() から切り離して設定の表示・非表示の切り替えに限定する
+#ifndef USE_GTKMM4
     m_menubar->set_no_show_all( true );
     m_win_main.get_statbar().set_no_show_all( true );
+#endif
     // ツールバーは box へのパッキング状態で表示・非表示を切り替える
 
     pack_widget( false );
@@ -498,11 +500,19 @@ void Core::pack_widget( bool unpack )
     }
 
     // メインwindowのUI表示切り替え
+#ifdef USE_GTKMM4
+    if( ! unpack ) m_hpaned.show();
+#else
     if( ! unpack ) m_hpaned.show_all();
+#endif
     m_menubar->set_visible( SESSION::show_menubar() );
     if( SESSION::get_show_main_toolbar() && SESSION::get_toolbar_pos() == SESSION::TOOLBAR_POS_NORMAL ) {
         m_toolbar_socket.pack_remove_start( unpack, *m_toolbar, false, false );
+#ifdef USE_GTKMM4
+        if( ! unpack ) m_toolbar_socket.show();
+#else
         if( ! unpack ) m_toolbar_socket.show_all();
+#endif
     }
     m_win_main.get_statbar().set_visible( SESSION::get_show_main_statbar() );
 

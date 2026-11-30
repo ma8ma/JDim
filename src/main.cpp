@@ -451,7 +451,11 @@ JDWinMain* App::create_window()
     assert( m_with_gui );
     auto win = new JDWinMain( init, skip_setupdiag, init_w, init_h, init_x, init_y );
     win->signal_hide().connect( sigc::mem_fun( *this, &App::slot_hide_window ) );
+#ifdef USE_GTKMM4
+    win->show();
+#else
     win->show_all();
+#endif
     JDLIB::compat::dynamic_pointer_cast<Gtk::Application>( m_app )->add_window( *win );
     return win;
 }

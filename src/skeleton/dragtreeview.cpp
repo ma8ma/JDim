@@ -212,7 +212,11 @@ void DragTreeView::show_popup( const std::string& url, View* view )
     m_popup_win->sig_hide_popup().connect( sigc::mem_fun( *this, &DragTreeView::hide_popup ) );
 
     m_pre_popup_url = url;
+#ifdef USE_GTKMM4
+    m_popup_win->show();
+#else
     m_popup_win->show_all();
+#endif
     m_popup_shown = true;
 }
 

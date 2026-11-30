@@ -179,7 +179,11 @@ void MessageAdmin::open_window()
 #endif
 
         set_jdwin( std::make_unique<MESSAGE::MessageWin>( *get_widget() ) );
+#ifdef USE_GTKMM4
+        get_jdwin()->show();
+#else
         get_jdwin()->show_all();
+#endif
     }
     else if( win && win->is_hide() ){
         win->show();
@@ -304,7 +308,9 @@ void MessageAdmin::open_view( const COMMAND_ARGS& command )
     // ウィンドウ表示
     open_window();
 
+#ifndef USE_GTKMM4
     get_notebook()->show_all();
+#endif
     switch_admin();
     view->show();
     view->show_view();

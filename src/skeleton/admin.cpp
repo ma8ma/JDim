@@ -1094,7 +1094,9 @@ void Admin::open_view( const COMMAND_ARGS& command )
         set_command( "set_tab_operating", "", "false" );
     }
 
+#ifndef USE_GTKMM4
     m_notebook->show_all();
+#endif
     view->show();
 
     // オフラインで開く

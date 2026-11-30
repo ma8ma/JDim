@@ -640,7 +640,11 @@ void ImageAdmin::open_window()
 
     if( ! SESSION::get_embedded_img() && ! win && ! empty() ){
         set_jdwin( std::make_unique<IMAGE::ImageWin>( m_tab, m_view ) );
+#ifdef USE_GTKMM4
+        get_jdwin()->show();
+#else
         get_jdwin()->show_all();
+#endif
     }
     else if( win && win->is_hide() ){
         win->show();

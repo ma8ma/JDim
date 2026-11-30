@@ -195,7 +195,11 @@ void CompletionEntry::show_popup( const bool show_all )
     // Gdk::Window が関連付けられているならここでポップアップを配置する
     if( m_popup_win.get_realized() ) place_popup();
 
+#ifdef USE_GTKMM4
+    m_popup_win.show();
+#else
     m_popup_win.show_all();
+#endif
     m_show_popup = true;
 
     m_treeview.unset_cursor();

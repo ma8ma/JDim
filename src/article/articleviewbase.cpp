@@ -2433,7 +2433,11 @@ void ArticleViewBase::show_popup( SKELETON::View* view, const int mrg_x, const i
     m_popup_win->signal_leave_notify_event().connect( sigc::mem_fun( *this, &ArticleViewBase::slot_popup_leave_notify_event ) );
 #endif
     m_popup_win->sig_hide_popup().connect( sigc::mem_fun( *this, &ArticleViewBase::slot_hide_popup ) );
+#ifdef USE_GTKMM4
+    m_popup_win->show();
+#else
     m_popup_win->show_all();
+#endif
     m_popup_shown = true;
 }
 

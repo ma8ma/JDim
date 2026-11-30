@@ -56,7 +56,11 @@ void PopupWin::slot_resize_popup()
     if( ! m_view ) return;
 
     move_resize();
+#ifdef USE_GTKMM4
+    show();
+#else
     show_all();
+#endif
 }
 
 
