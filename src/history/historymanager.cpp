@@ -78,6 +78,8 @@ History_Manager::History_Manager()
 }
 
 
+// TODO: GTK4 [Menu] Gtk::Menu, Gtk::MenuItem を使わない仕組みに移行する。
+#ifndef USE_GTKMM4
 // 履歴メニュー取得
 Gtk::MenuItem* History_Manager::get_menu_thread()
 {
@@ -125,6 +127,7 @@ Gtk::MenuItem* History_Manager::get_menu_closeimg()
     }
     return m_menu_closeimg.get();
 }
+#endif // USE_GTKMM4
 
 
 // url_history で指定した履歴に追加
@@ -170,9 +173,11 @@ void History_Manager::append_history( const std::string& url_history, const std:
 // url_history で指定した履歴の先頭を復元
 void History_Manager::restore_history( const std::string& url_history )
 {
+#ifndef USE_GTKMM4
     if( url_history == URL_HISTCLOSEVIEW && m_menu_close ) m_menu_close->restore_history();
     if( url_history == URL_HISTCLOSEBOARDVIEW && m_menu_closeboard ) m_menu_closeboard->restore_history();
     if( url_history == URL_HISTCLOSEIMGVIEW && m_menu_closeimg ) m_menu_closeimg->restore_history();
+#endif
 }
 
 
@@ -186,11 +191,13 @@ void History_Manager::remove_allhistories( const std::string& url_history )
 // url_history で指定した履歴メニューのラベルを更新
 void History_Manager::set_menulabel( const std::string& url_history )
 {
+#ifndef USE_GTKMM4
     if( url_history == URL_HISTTHREADVIEW && m_menu_thread ) m_menu_thread->set_menulabel();
     if( url_history == URL_HISTBOARDVIEW && m_menu_board ) m_menu_board->set_menulabel();
     if( url_history == URL_HISTCLOSEVIEW && m_menu_close ) m_menu_close->set_menulabel();
     if( url_history == URL_HISTCLOSEBOARDVIEW && m_menu_closeboard ) m_menu_closeboard->set_menulabel();
     if( url_history == URL_HISTCLOSEIMGVIEW && m_menu_closeimg ) m_menu_closeimg->set_menulabel();
+#endif
 }
 
 

@@ -6,6 +6,7 @@
 
 #ifndef _HISTORYMENU_H
 #define _HISTORYMENU_H
+#ifndef USE_GTKMM4
 
 #include <gtkmm.h>
 
@@ -37,4 +38,5 @@ namespace HISTORY
     };
 }
 
+#endif // USE_GTKMM4
 #endif

@@ -12,11 +12,13 @@
 #include <string>
 #include <vector>
 
+#ifndef USE_GTKMM4
 namespace Gtk
 {
     class Menu;
     class MenuItem;
 }
+#endif
 
 
 namespace HISTORY
@@ -27,12 +29,14 @@ namespace HISTORY
 
     class History_Manager
     {
+#ifndef USE_GTKMM4
         // 履歴メニュー
         std::unique_ptr<HistoryMenu> m_menu_thread;
         std::unique_ptr<HistoryMenu> m_menu_board;
         std::unique_ptr<HistoryMenu> m_menu_close;
         std::unique_ptr<HistoryMenu> m_menu_closeboard;
         std::unique_ptr<HistoryMenu> m_menu_closeimg;
+#endif
 
         // View履歴
         std::list<ViewHistory> m_view_histories;
@@ -44,11 +48,13 @@ namespace HISTORY
         virtual ~History_Manager() noexcept = default;
 
         // 履歴メニュー取得
+#ifndef USE_GTKMM4
         Gtk::MenuItem* get_menu_thread();
         Gtk::MenuItem* get_menu_board();
         Gtk::MenuItem* get_menu_close();
         Gtk::MenuItem* get_menu_closeboard();
         Gtk::MenuItem* get_menu_closeimg();
+#endif
 
         // url_history で指定した履歴に追加
         void append_history( const std::string& url_history, const std::string& url, const std::string& name, const int type );

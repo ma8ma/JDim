@@ -1,5 +1,7 @@
 // ライセンス: GPL2
 
+// TODO: GTK4 [Menu] Gtk::Menu を使わない仕組みに移行する。
+#ifndef USE_GTKMM4
 //#define _DEBUG
 #include "jddebug.h"
 
@@ -373,3 +375,4 @@ void HistorySubMenu::slot_show_property()
         }
     }
 }
+#endif // USE_GTKMM4
