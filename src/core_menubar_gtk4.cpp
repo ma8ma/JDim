@@ -61,6 +61,8 @@
 #include <algorithm>
 
 
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenuBar に移行する。
+#if 0
 Gtk::MenuItem* CORE::Core::create_file_menu()
 {
     auto top_item = Gtk::make_managed<Gtk::MenuItem>( "ファイル(_F)", true );
@@ -1132,6 +1134,7 @@ Gtk::MenuItem* CORE::Core::create_help_menu()
     top_item->set_submenu( *submenu );
     return top_item;
 }
+#endif // #if 0
 
 
 /**
@@ -1139,6 +1142,7 @@ Gtk::MenuItem* CORE::Core::create_help_menu()
  */
 void CORE::Core::setup_menubar()
 {
+#if 0
     m_menubar = Gtk::make_managed<Gtk::MenuBar>();
 
     m_menubar->append( *create_file_menu() );
@@ -1161,9 +1165,11 @@ void CORE::Core::setup_menubar()
         auto menu_item = dynamic_cast< Gtk::MenuItem* >( widget );
         menu_item->signal_activate().connect( sigc::mem_fun( *this, &Core::slot_activate_menubar ) );
     }
+#endif
 }
 
 
+#if 0
 /**
  * @brief サイドバーの ToggleAction の状態変更するヘルパー関数
  */
@@ -1204,6 +1210,7 @@ static void set_item_sensitive( std::map<std::string, Gtk::MenuItem*>& group,
         }
     }
 }
+#endif
 
 
 /**
@@ -1214,6 +1221,7 @@ void CORE::Core::slot_activate_menubar()
     // toggle　アクションを activeにするとスロット関数が呼ばれるので処理しないようにする
     m_enable_menuslot = false;
 
+#if 0
     // サイドバー
     toggle_sidebar_action( m_action_group, "Show_BBS", URL_BBSLISTVIEW );
     toggle_sidebar_action( m_action_group, "Show_FAVORITE", URL_FAVORITEVIEW );
@@ -1304,6 +1312,7 @@ void CORE::Core::slot_activate_menubar()
 
     // 仮想板作成
     set_item_sensitive( m_action_group, "CreateVBoard", can_opening_view );
+#endif // #if 0
 
     m_enable_menuslot = true;
 }
@@ -1338,12 +1347,14 @@ void CORE::Core::slot_activate_historymenu()
               << std::endl;
 #endif
 
+#if 0
     if( auto it = m_action_group.find( "PrevView" ); it != m_action_group.end() ) {
         it->second->set_sensitive( enable_prev );
     }
     if( auto it = m_action_group.find( "NextView" ); it != m_action_group.end() ) {
         it->second->set_sensitive( enable_next );
     }
+#endif
 
     m_enable_menuslot = true;
 }

@@ -344,7 +344,9 @@ void Core::run( const bool init, const bool skip_setupdiag )
     m_hpaned.get_ctrl().add_remove1( false, *m_sidebar );
 
     // メインwindowのUIパッキング
+#ifndef USE_GTKMM4
     m_win_main.pack_remove_start( false, *m_menubar, false, false );
+#endif
     m_win_main.pack_remove_start( false, m_toolbar_socket, false, false );
     m_win_main.pack_remove_start( false, m_hpaned );
     m_win_main.pack_remove_start( false, m_win_main.get_statbar(), false, false );
@@ -505,7 +507,9 @@ void Core::pack_widget( bool unpack )
 #else
     if( ! unpack ) m_hpaned.show_all();
 #endif
+#ifndef USE_GTKMM4
     m_menubar->set_visible( SESSION::show_menubar() );
+#endif
     if( SESSION::get_show_main_toolbar() && SESSION::get_toolbar_pos() == SESSION::TOOLBAR_POS_NORMAL ) {
         m_toolbar_socket.pack_remove_start( unpack, *m_toolbar, false, false );
 #ifdef USE_GTKMM4
@@ -754,7 +758,9 @@ void Core::toggle_menubar()
 #endif
 
     SESSION::set_show_menubar( ! SESSION::show_menubar() );
+#ifndef USE_GTKMM4
     m_menubar->set_visible( SESSION::show_menubar() );
+#endif
 
     restore_focus( true, false );
 

@@ -106,12 +106,16 @@ namespace CORE
         // set_maintitle() 参照
         std::string m_title;
 
+#ifndef USE_GTKMM4
         Gtk::MenuBar* m_menubar{};
+#endif
 
 #ifdef USE_GTKMM4
+#if 0
         // 暫定: 旧 Action 名 → MenuItem*（状態更新用）。
         // 将来: Gio::SimpleActionGroup に置き換える可能性あり。
         std::map<std::string, Gtk::MenuItem*> m_action_group;
+#endif
 #else
         Glib::RefPtr< Gtk::ActionGroup > m_action_group;
         Glib::RefPtr< Gtk::UIManager > m_ui_manager;
@@ -153,7 +157,7 @@ namespace CORE
         void pack_widget( bool unpack );
         void create_toolbar();
         void setup_menubar();
-#ifdef USE_GTKMM4
+#if 0
         Gtk::MenuItem* create_file_menu();
         Gtk::MenuItem* create_view_menu();
         Gtk::MenuItem* create_history_menu();
