@@ -138,6 +138,27 @@ inline Glib::RefPtr<T> const_pointer_cast( const Glib::RefPtr<U>& src )
 #endif
 }
 
+/**
+ * @brief コンテナウィジェットに子ウィジェットを設定する互換ヘルパー
+ *
+ * 子を一つだけ持つウィジェットへ子をセットします。
+ * GTKMM 4 ビルド時は `container.set_child( child )` を呼び出し、
+ * GTKMM 3 ビルド時は `container.add( child )` を呼び出します。
+ *
+ * @tparam T 子ウィジェットを設定するコンテナ型
+ * @param[in,out] container 子ウィジェットを設定する対象コンテナ
+ * @param[in,out] child コンテナに格納する子ウィジェット
+ */
+template<typename T>
+void set_child( T& container, Gtk::Widget& child )
+{
+#ifdef USE_GTKMM4
+    container.set_child( child );
+#else
+    container.add( child );
+#endif
+}
+
 } // JDLIB::compat
 
 #endif // JDLIB_GTK_COMPAT_H
