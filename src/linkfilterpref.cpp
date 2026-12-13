@@ -118,7 +118,7 @@ LinkFilterPref::LinkFilterPref( Gtk::Window* parent, const std::string& url )
     column->set_resizable( true );
     m_treeview.append_column( *column );
 
-    m_scrollwin.add( m_treeview );
+    JDLIB::compat::set_child( m_scrollwin, m_treeview );
     m_scrollwin.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::ALWAYS );
 
     JDLIB::compat::box_append_shrink( m_vbuttonbox, m_button_top );

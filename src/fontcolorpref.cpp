@@ -305,7 +305,7 @@ void FontColorPref::pack_widget()
     m_treeview_color.set_size_request( 480, 280 );
     m_treeview_color.get_selection()->set_mode( JDLIB::compat::SelectionMode::MULTIPLE );
     m_treeview_color.signal_row_activated().connect( sigc::mem_fun( *this, &FontColorPref::slot_row_activated ) );
-    m_scrollwin_color.add( m_treeview_color );
+    JDLIB::compat::set_child( m_scrollwin_color, m_treeview_color );
     m_scrollwin_color.set_min_content_height( 180 );
     m_scrollwin_color.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::ALWAYS );
     JDLIB::compat::box_append_expand( m_vbox_color, m_scrollwin_color );
@@ -366,7 +366,7 @@ void FontColorPref::pack_widget()
     JDLIB::compat::box_append_shrink( m_vbox_color, m_hbox_reset_all_colors );
 
     // ディスプレイ解像度が小さい環境で表示できるようにスクロール可能にする
-    m_scroll_color.add( m_vbox_color );
+    JDLIB::compat::set_child( m_scroll_color, m_vbox_color );
     m_scroll_color.set_policy( JDLIB::compat::PolicyType::NEVER, JDLIB::compat::PolicyType::AUTOMATIC );
 
     m_notebook.append_page( m_scroll_color, "色の設定" );
@@ -402,7 +402,7 @@ void FontColorPref::pack_widget()
     m_grid_theme.attach( m_label_use_symbolic_icon, 0, 5, 1, 1 );
     m_grid_theme.attach( m_check_use_symbolic_icon, 1, 5, 1, 1 );
 
-    m_scroll_note.add( m_label_note );
+    JDLIB::compat::set_child( m_scroll_note, m_label_note );
     m_scroll_note.set_policy( JDLIB::compat::PolicyType::NEVER, JDLIB::compat::PolicyType::AUTOMATIC );
     m_label_note_title.set_markup(
         "<b>注意</b>\nテーマの設定は実験的なサポートのため、変更または廃止の可能性があります。\n" );

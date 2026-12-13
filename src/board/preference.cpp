@@ -578,9 +578,9 @@ Preferences::Preferences( Gtk::Window* parent, const std::string& url, const std
     m_edit_settingtxt.set_text( DBTREE::settingtxt( get_url() ) );
 
     // ディスプレイ解像度が小さい環境で表示できるようにスクロール可能にする
-    m_scroll_vbox.add( m_grid_general );
+    JDLIB::compat::set_child( m_scroll_vbox, m_grid_general );
     m_scroll_vbox.set_policy( JDLIB::compat::PolicyType::NEVER, JDLIB::compat::PolicyType::AUTOMATIC );
-    m_scroll_network.add( m_vbox_network );
+    JDLIB::compat::set_child( m_scroll_network, m_vbox_network );
     m_scroll_network.set_policy( JDLIB::compat::PolicyType::NEVER, JDLIB::compat::PolicyType::AUTOMATIC );
     m_notebook.set_scrollable( true );
 

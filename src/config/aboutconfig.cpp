@@ -97,7 +97,7 @@ void AboutConfig::pack_widgets()
     cell = column->get_first_cell();
     if( cell ) column->set_cell_data_func( *cell, sigc::mem_fun( *this, &AboutConfig::slot_cell_data ) );
 
-    m_scrollwin.add( m_treeview );
+    JDLIB::compat::set_child( m_scrollwin, m_treeview );
     m_scrollwin.set_margin_bottom( 8 );
     m_scrollwin.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::ALWAYS );
     m_scrollwin.set_propagate_natural_height( true );

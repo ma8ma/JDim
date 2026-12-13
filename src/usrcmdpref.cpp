@@ -95,7 +95,7 @@ UsrCmdPref::UsrCmdPref( Gtk::Window* parent, const std::string& url )
     m_treeview.sig_key_release().connect( sigc::mem_fun(*this, &UsrCmdPref::slot_key_release ) );
 #endif
 
-    m_scrollwin.add( m_treeview );
+    JDLIB::compat::set_child( m_scrollwin, m_treeview );
     m_scrollwin.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::ALWAYS );
     m_scrollwin.set_size_request( 640, 400 );
 

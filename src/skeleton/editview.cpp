@@ -817,7 +817,7 @@ EditView::EditView()
     : Gtk::ScrolledWindow()
 {
     set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::AUTOMATIC );
-    add( m_textview );
+    JDLIB::compat::set_child( *this, m_textview );
     auto context = m_textview.get_style_context();
     context->add_class( s_css_classname );
     context->add_provider( m_provider, GTK_STYLE_PROVIDER_PRIORITY_APPLICATION );

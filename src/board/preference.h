@@ -55,7 +55,7 @@ namespace BOARD
 
             set_label( title );
             set_border_width( 8 );
-            add( m_vbox );
+            JDLIB::compat::set_child( *this, m_vbox );
         }
     };
 

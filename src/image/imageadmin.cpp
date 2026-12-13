@@ -55,7 +55,7 @@ ImageAdmin::ImageAdmin( const std::string& url )
     , m_iconbox{ JDLIB::compat::Orientation::HORIZONTAL, 0 }
     , m_scroll( SCROLL_NO )
 {
-    m_scrwin.add( m_iconbox );
+    JDLIB::compat::set_child( m_scrwin, m_iconbox );
     // JDLIB::compat::PolicyType::NEVERだとスクロール機能自体がなくなり
     // コンテンツに合わせてGtk::ScrolledWindowのサイズが拡大してしまう
     m_scrwin.set_policy( JDLIB::compat::PolicyType::EXTERNAL, JDLIB::compat::PolicyType::NEVER );

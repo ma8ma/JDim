@@ -113,7 +113,7 @@ BoardViewBase::BoardViewBase( const std::string& url, const bool show_col_board 
     if( pos != std::string::npos && pos != 0 ) m_url_board = DBTREE::url_boardbase( url.substr( 0, pos ) );
     else m_url_board = DBTREE::url_boardbase( url );
 
-    m_scrwin.add( m_treeview );
+    JDLIB::compat::set_child( m_scrwin, m_treeview );
     m_scrwin.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::ALWAYS );
 
     JDLIB::compat::box_append_expand( *this, m_scrwin );

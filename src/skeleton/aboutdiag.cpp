@@ -275,7 +275,7 @@ void AboutDiag::set_license( const Glib::ustring& license )
     m_textview_license.set_accepts_tab( false );
     m_textview_license.set_wrap_mode( JDLIB::compat::WrapMode::WORD_CHAR );
     m_scrollwindow_license.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::AUTOMATIC );
-    m_scrollwindow_license.add( m_textview_license );
+    JDLIB::compat::set_child( m_scrollwindow_license, m_textview_license );
 }
 
 Glib::ustring AboutDiag::get_license() const
@@ -332,7 +332,7 @@ void AboutDiag::set_environment_list()
     row[ column_value ] = ENVIRONMENT::get_configure_args( ENVIRONMENT::CONFIGURE_OMITTED );
 
     static_cast<void>( row ); // cppcheck: unreadVariable
-    m_scrollwindow_environment.add( m_treeview_environment );
+    JDLIB::compat::set_child( m_scrollwindow_environment, m_treeview_environment );
 }
 
 

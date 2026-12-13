@@ -262,7 +262,7 @@ public:
         renderer->signal_edited().connect( sigc::mem_fun( *this, &ImageHashTab::slot_edited_threshold ) );
 
         m_scroll.set_vexpand( true );
-        m_scroll.add( m_treeview );
+        JDLIB::compat::set_child( m_scroll, m_treeview );
         m_scroll.show();
 
         // 読み込んだあぼーん設定を一覧に追加

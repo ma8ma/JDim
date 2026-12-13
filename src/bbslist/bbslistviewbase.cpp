@@ -79,7 +79,7 @@ BBSListViewBase::BBSListViewBase( const std::string& url, const std::string& arg
                   COLOR_CHAR_BBS, COLOR_BACK_BBS, COLOR_BACK_BBS_EVEN )
     , m_jump_y{ -1 }
 {
-    m_scrwin.add( m_treeview );
+    JDLIB::compat::set_child( m_scrwin, m_treeview );
     m_scrwin.set_policy( JDLIB::compat::PolicyType::AUTOMATIC, JDLIB::compat::PolicyType::AUTOMATIC );
 
     JDLIB::compat::box_append_expand( *this, m_scrwin );

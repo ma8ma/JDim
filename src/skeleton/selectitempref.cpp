@@ -119,7 +119,7 @@ void SelectItemPref::pack_widgets()
     view_column_hidden->add_attribute( *render_text_hidden, "text", 1 );
 
     // 全体のパッキング
-    m_scroll_shown.add( m_tree_shown );
+    JDLIB::compat::set_child( m_scroll_shown, m_tree_shown );
     m_scroll_shown.set_size_request( 250, 300 );
     m_scroll_shown.set_policy( JDLIB::compat::PolicyType::NEVER, JDLIB::compat::PolicyType::ALWAYS );
 
@@ -153,7 +153,7 @@ void SelectItemPref::pack_widgets()
 
     JDLIB::compat::box_append_shrink( m_hbox, m_vbox, 4 );
 
-    m_scroll_hidden.add( m_tree_hidden );
+    JDLIB::compat::set_child( m_scroll_hidden, m_tree_hidden );
     m_scroll_hidden.set_size_request( 250, 300 );
     m_scroll_hidden.set_policy( JDLIB::compat::PolicyType::NEVER, JDLIB::compat::PolicyType::ALWAYS );
 
