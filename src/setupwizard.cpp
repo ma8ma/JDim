@@ -56,7 +56,7 @@ PageNet::PageNet( Gtk::Window* parent )
     , m_label_browser( CONFIG::get_command_openurl(), JDLIB::compat::Align::START )
 {
     m_label_browser.property_margin() = SPACING_SIZE;
-    m_frame.add( m_label_browser );
+    JDLIB::compat::set_child( m_frame, m_label_browser );
 
     m_proxy.signal_clicked().connect( sigc::mem_fun( *this, &PageNet::slot_setup_proxy ) );
     m_browser.signal_clicked().connect( sigc::mem_fun( *this, &PageNet::slot_setup_browser ) );

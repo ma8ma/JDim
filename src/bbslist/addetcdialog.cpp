@@ -72,7 +72,7 @@ AddEtcDialog::AddEtcDialog( const bool move, const std::string& url, const std::
     m_grid_auth.attach( m_entry_pw, 1, 1, 1, 1 );
 
     m_frame.set_label( "BASIC認証" );
-    m_frame.add( m_grid_auth );
+    JDLIB::compat::set_child( m_frame, m_grid_auth );
 
     get_content_area()->set_spacing( 8 );
     get_content_area()->property_margin() = 8;

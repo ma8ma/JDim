@@ -57,7 +57,7 @@ namespace DBIMG
 
             set_border_width( 8 );
             set_label( "画像キャッシュ" );
-            add( m_vbox );
+            JDLIB::compat::set_child( *this, m_vbox );
         }
     };
 
@@ -91,7 +91,7 @@ namespace DBIMG
 
             set_border_width( 8 );
             set_label( "画像あぼ〜ん" );
-            add( m_hbox );
+            JDLIB::compat::set_child( *this, m_hbox );
         }
     };
 

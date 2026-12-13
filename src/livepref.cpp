@@ -30,7 +30,7 @@ LivePref::LivePref( Gtk::Window* parent, const std::string& url )
     JDLIB::compat::box_append_expand( m_vbox_mode, m_mode1 );
     JDLIB::compat::box_append_expand( m_vbox_mode, m_mode2 );
     m_frame_mode.set_label( "オートスクロールモード" );
-    m_frame_mode.add( m_vbox_mode );
+    JDLIB::compat::set_child( m_frame_mode, m_vbox_mode );
     if( CONFIG::get_live_mode() == LIVE_SCRMODE_VARIABLE ) m_mode1.set_active( true );
     else m_mode2.set_active( true );
 

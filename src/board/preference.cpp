@@ -150,7 +150,7 @@ Preferences::Preferences( Gtk::Window* parent, const std::string& url, const std
     m_grid_write.attach( m_bt_clear_post_history, 1, 3, 2, 1 );
     m_grid_write.attach( m_hbox_write,            0, 4, 3, 1 );
 
-    m_frame_write.add( m_grid_write );
+    JDLIB::compat::set_child( m_frame_write, m_grid_write );
 
     set_activate_entry( m_entry_writename );
     set_activate_entry( m_entry_writemail );
@@ -181,7 +181,7 @@ Preferences::Preferences( Gtk::Window* parent, const std::string& url, const std
     m_button_cookie.set_valign( JDLIB::compat::Align::END );
     m_button_cookie.signal_clicked().connect( sigc::mem_fun(*this, &Preferences::slot_delete_cookie ) );
 
-    m_frame_cookie.add( m_grid_cookie );
+    JDLIB::compat::set_child( m_frame_cookie, m_grid_cookie );
 
     // 実況
     const int live_sec = DBTREE::board_get_live_sec( get_url() );

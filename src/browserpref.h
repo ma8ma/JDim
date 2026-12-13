@@ -61,7 +61,7 @@ namespace CORE
             m_hbox.set_border_width( mrg );
             m_hbox.add( m_entry_browser );
             m_frame.set_label( "ブラウザ起動コマンド" );
-            m_frame.add( m_hbox );
+            JDLIB::compat::set_child( m_frame, m_hbox );
             m_label_notice.set_xalign( 0 );
 
             m_vbox.set_border_width( mrg );
