@@ -59,7 +59,7 @@ namespace CORE
             m_entry_browser.set_text( CONFIG::get_command_openurl() );
             m_hbox.set_spacing( mrg );
             m_hbox.set_border_width( mrg );
-            m_hbox.add( m_entry_browser );
+            JDLIB::compat::box_append_expand( m_hbox, m_entry_browser );
             m_frame.set_label( "ブラウザ起動コマンド" );
             JDLIB::compat::set_child( m_frame, m_hbox );
             m_label_notice.set_xalign( 0 );
