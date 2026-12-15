@@ -67,7 +67,7 @@ EditListWin::EditListWin( const std::string& url, const Glib::RefPtr< Gtk::TreeS
     BBSLIST::get_undo_buffer_favorite()->sig_redo().connect( sigc::mem_fun(*this, &EditListWin::slot_undo_buffer_changed ) );
     BBSLIST::get_undo_buffer_favorite()->sig_commit().connect( sigc::mem_fun(*this, &EditListWin::slot_undo_buffer_changed ) );
 
-    add( m_vbox );
+    JDLIB::compat::set_child( *this, m_vbox );
     set_title( "お気に入りの編集" );
     set_position( Gtk::WIN_POS_CENTER );
     resize( EDITWIN_WIDTH, EDITWIN_HEIGHT );

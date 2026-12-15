@@ -84,7 +84,7 @@ JDWindow::JDWindow( const bool fold_when_focusout, const bool need_mginfo )
     m_statbar.show_all_children();
 #endif
 
-    add( m_vbox );
+    JDLIB::compat::set_child( *this, m_vbox );
 
     m_gtkwidget = GTK_WIDGET( gobj() );
     m_gtkwindow = GTK_WINDOW( gobj() );

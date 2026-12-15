@@ -5,6 +5,7 @@
 
 #include "popupwin.h"
 
+#include "jdlib/gtk_compat.h"
 #include "jdlib/miscgtk.h"
 
 #ifdef GDK_WINDOWING_WAYLAND
@@ -34,7 +35,7 @@ PopupWin::PopupWin( Gtk::Widget* parent, SKELETON::View* view, const int mrg_x, 
     signal_realize().connect( sigc::mem_fun( *this, &PopupWin::slot_realize ) );
 
     m_view->sig_resize_popup().connect( sigc::mem_fun( *this, &PopupWin::slot_resize_popup ) );
-    add( *m_view );
+    JDLIB::compat::set_child( *this, *m_view );
     m_view->sig_hide_popup().connect( sigc::mem_fun( *this, &PopupWin::slot_hide_popup ) );
     m_view->show_view();
 
