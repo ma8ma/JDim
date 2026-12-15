@@ -207,7 +207,7 @@ public:
         m_label_notes.set_ellipsize( JDLIB::compat::EllipsizeMode::END );
         m_label_notes.property_margin() = 4;
         m_label_notes.show();
-        m_revealer_notes.add( m_label_notes );
+        JDLIB::compat::set_child( m_revealer_notes, m_label_notes );
         m_revealer_notes.show();
 
         m_binding_notes = Glib::Binding::bind_property( m_toggle_notes.property_active(),

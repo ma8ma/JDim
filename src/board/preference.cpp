@@ -253,7 +253,7 @@ Preferences::Preferences( Gtk::Window* parent, const std::string& url, const std
         JDLIB::compat::box_append_shrink( m_vbox_encoding_analysis_method, m_radio_encoding_http_header );
         JDLIB::compat::box_append_shrink( m_vbox_encoding_analysis_method, m_radio_encoding_guess );
 
-        m_revealer_encoding.add( m_vbox_encoding_analysis_method );
+        JDLIB::compat::set_child( m_revealer_encoding, m_vbox_encoding_analysis_method );
 
         switch( DBTREE::board_encoding_analysis_method( get_url() ) ) {
             case EncodingAnalysisMethod::http_header:

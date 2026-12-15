@@ -63,7 +63,7 @@ void AboutConfig::pack_widgets()
                                                      m_search_bar.property_search_mode_enabled(),
                                                      JDLIB::compat::Binding::Flags::BIDIRECTIONAL );
 
-    m_search_bar.add( m_search_entry );
+    JDLIB::compat::set_child( m_search_bar, m_search_entry );
     m_search_bar.connect_entry( m_search_entry );
     m_search_bar.set_hexpand( true );
     m_search_bar.set_show_close_button( true );

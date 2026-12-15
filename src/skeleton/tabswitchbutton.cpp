@@ -18,7 +18,7 @@ TabSwitchButton::TabSwitchButton( DragableNoteBook* )
     set_border_width( 0 );
 
     m_arrow.set_from_icon_name( "pan-down-symbolic", Gtk::ICON_SIZE_SMALL_TOOLBAR );
-    m_button.add( m_arrow );
+    JDLIB::compat::set_child( m_button, m_arrow );
 #ifndef USE_GTKMM4
     m_button.show_all_children();
 #endif

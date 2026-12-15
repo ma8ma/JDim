@@ -128,7 +128,7 @@ namespace CORE
             fallback_proxy_check.set_halign( JDLIB::compat::Align::START );
             m_toggle_notice.set_halign( JDLIB::compat::Align::END );
 
-            m_revealer_notice.add( notice_label );
+            JDLIB::compat::set_child( m_revealer_notice, notice_label );
             m_revealer_notice.set_reveal_child( false );
             notice_label.set_line_wrap( true );
             notice_label.set_margin_end( 8 );
