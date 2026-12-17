@@ -7,6 +7,8 @@
 
 #include "icons/iconmanager.h"
 
+#include "jdlib/gtk_compat.h"
+
 namespace SKELETON
 {
     class IconPopup : public Gtk::Window
@@ -31,8 +33,10 @@ namespace SKELETON
                 gtk_widget_set_visual( GTK_WIDGET( gobj() ), visual->gobj() );
             }
 
-            add( m_img );
+            JDLIB::compat::set_child( *this, m_img );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
         }
 
         int get_img_width() const { return m_pixbuf->get_width(); }

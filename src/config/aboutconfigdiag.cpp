@@ -13,7 +13,7 @@ AboutConfigDiagStr::AboutConfigDiagStr( Gtk::Window* parent, std::string* value,
     : SKELETON::PrefDiag( parent, "", true )
     , m_value( value )
     , m_defaultval( defaultval )
-    , m_hbox{ Gtk::ORIENTATION_HORIZONTAL, 0 }
+    , m_hbox{ JDLIB::compat::Orientation::HORIZONTAL, 0 }
     , m_button_default( "デフォルト" )
 {
     resize( 600, 1 );
@@ -30,7 +30,9 @@ AboutConfigDiagStr::AboutConfigDiagStr( Gtk::Window* parent, std::string* value,
     set_activate_entry( m_entry );
 
     set_title( "文字列設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -53,7 +55,7 @@ AboutConfigDiagInt::AboutConfigDiagInt( Gtk::Window* parent, int* value, const i
     : SKELETON::PrefDiag( parent, "", true )
     , m_value( value )
     , m_defaultval( defaultval )
-    , m_hbox{ Gtk::ORIENTATION_HORIZONTAL, 0 }
+    , m_hbox{ JDLIB::compat::Orientation::HORIZONTAL, 0 }
     , m_button_default( "デフォルト" )
 {
     resize( 200, 1 );
@@ -70,7 +72,9 @@ AboutConfigDiagInt::AboutConfigDiagInt( Gtk::Window* parent, int* value, const i
     set_activate_entry( m_entry );
 
     set_title( "整数値設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -93,7 +97,7 @@ AboutConfigDiagBool::AboutConfigDiagBool( Gtk::Window* parent, bool* value, cons
     : SKELETON::PrefDiag( parent, "", true )
     , m_value( value )
     , m_defaultval( defaultval )
-    , m_hbox{ Gtk::ORIENTATION_HORIZONTAL, 0 }
+    , m_hbox{ JDLIB::compat::Orientation::HORIZONTAL, 0 }
     , m_radio_true( "はい" )
     , m_radio_false( "いいえ" )
     , m_button_default( "デフォルト" )
@@ -115,7 +119,9 @@ AboutConfigDiagBool::AboutConfigDiagBool( Gtk::Window* parent, bool* value, cons
     JDLIB::compat::box_append_expand( *get_content_area(), m_hbox );
 
     set_title( "真偽値設定" );
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

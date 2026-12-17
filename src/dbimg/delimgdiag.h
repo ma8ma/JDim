@@ -32,8 +32,8 @@ namespace DBIMG
         Gtk::SpinButton& get_spin(){ return m_spin; }
 
         ImgCacheFrame()
-            : m_vbox{ Gtk::ORIENTATION_VERTICAL, 0 }
-            , m_hbox{ Gtk::ORIENTATION_HORIZONTAL, 0 }
+            : m_vbox{ JDLIB::compat::Orientation::VERTICAL, 0 }
+            , m_hbox{ JDLIB::compat::Orientation::HORIZONTAL, 0 }
         {
             std::stringstream ss;
             ss << "現在の画像キャッシュサイズ : " << ( CACHE::get_dirsize( CACHE::path_img_root() ) / 1024 / 1024 ) << "M";
@@ -57,7 +57,7 @@ namespace DBIMG
 
             set_border_width( 8 );
             set_label( "画像キャッシュ" );
-            add( m_vbox );
+            JDLIB::compat::set_child( *this, m_vbox );
         }
     };
 
@@ -75,8 +75,8 @@ namespace DBIMG
         Gtk::SpinButton& get_spin(){ return m_spin; }
 
         ImgAboneFrame()
-            : m_vbox{ Gtk::ORIENTATION_VERTICAL, 0 }
-            , m_hbox{ Gtk::ORIENTATION_HORIZONTAL, 0 }
+            : m_vbox{ JDLIB::compat::Orientation::VERTICAL, 0 }
+            , m_hbox{ JDLIB::compat::Orientation::HORIZONTAL, 0 }
         {
             m_spinlabel.set_text_with_mnemonic( "日より以前のあぼ〜ん情報を消去(_A)" );
             m_spinlabel.set_mnemonic_widget( m_spin );
@@ -91,7 +91,7 @@ namespace DBIMG
 
             set_border_width( 8 );
             set_label( "画像あぼ〜ん" );
-            add( m_hbox );
+            JDLIB::compat::set_child( *this, m_hbox );
         }
     };
 
@@ -121,7 +121,9 @@ namespace DBIMG
             set_activate_entry( m_frame_abone.get_spin() );
 
             set_title( "画像キャッシュの消去" );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
         }
 
         ~DelImgDiag() noexcept override = default;

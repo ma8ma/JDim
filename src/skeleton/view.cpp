@@ -8,6 +8,7 @@
 
 #include "config/globalconf.h"
 #include "history/historymanager.h"
+#include "jdlib/gtk_compat.h"
 #include "jdlib/miscgtk.h"
 #include "jdlib/miscmsg.h"
 
@@ -18,7 +19,7 @@
 using namespace SKELETON;
 
 View::View( const std::string& url, const std::string& arg1 ,const std::string& arg2 )
-    : Gtk::Box{ Gtk::ORIENTATION_VERTICAL, 0 }
+    : Gtk::Box{ JDLIB::compat::Orientation::VERTICAL, 0 }
     , m_url( url )
     , m_autoreload_mode( AUTORELOAD_NOT )
     , m_lockable( true )
@@ -195,6 +196,9 @@ bool View::is_mouse_on_view() const
  */
 void View::show_popupmenu( const std::string& url, PopupMenuPosition position, Gtk::Widget* anchor_widget )
 {
+    // TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+    // 呼び出し元でコンパイルエラーが発生するため関数定義は残して空実装にする。
+#ifndef USE_GTKMM4
     // ポップアップメニューを表示する前にメニューのアクティブ状態を切り替える
     activate_act_before_popupmenu( url );
 
@@ -215,7 +219,7 @@ void View::show_popupmenu( const std::string& url, PopupMenuPosition position, G
             // viewの左上とメニューの左上を揃える
             // メニューのサイズが大きく、ディスプレイの外にはみ出す場合でも、
             // 自動的に画面内に収まるように調整します。
-            popupmenu->popup_at_widget( this, Gdk::GRAVITY_NORTH_WEST, Gdk::GRAVITY_NORTH_WEST, nullptr );
+            popupmenu->popup_at_widget( this, JDLIB::compat::Gravity::NORTH_WEST, JDLIB::compat::Gravity::NORTH_WEST, nullptr );
         }
         else if( position == PopupMenuPosition::mouse_pointer ) {
             // 現在のイベントに関連するマウスポインターの座標にメニューを表示する
@@ -226,7 +230,7 @@ void View::show_popupmenu( const std::string& url, PopupMenuPosition position, G
             // anchor_widgetの右下とメニューの右上を揃える
             // メニューのサイズが大きく、ディスプレイの外にはみ出す場合でも、
             // 自動的に画面内に収まるように調整します。
-            popupmenu->popup_at_widget( anchor_widget, Gdk::GRAVITY_SOUTH_EAST, Gdk::GRAVITY_NORTH_EAST, nullptr );
+            popupmenu->popup_at_widget( anchor_widget, JDLIB::compat::Gravity::SOUTH_EAST, JDLIB::compat::Gravity::NORTH_EAST, nullptr );
         }
         else {
             std::string errmsg = "View::show_popupmenu: Incorrect argument value: position=";
@@ -235,6 +239,7 @@ void View::show_popupmenu( const std::string& url, PopupMenuPosition position, G
             MISC::ERRMSG( errmsg );
         }
     }
+#endif // USE_GTKMM4
 }
 
 
@@ -281,11 +286,13 @@ std::string View::get_color() const
 }
 
 
+#ifndef USE_GTKMM4
 /** @brief 最小の幅と自然な幅の初期値を取得する
  *
  * @param[out] minimum_width ウィジェットの最小の幅
  * @param[out] natural_width ウィジェットの自然な幅
  */
+// TODO: GTK4 [Size] Gtk::Widget::measure_vfunc() に移行し、Gtk::Orientation に応じて幅と高さを返す。
 void View::get_preferred_width_vfunc( int& minimum_width, int& natural_width ) const
 {
     minimum_width = 0;
@@ -303,3 +310,4 @@ void View::get_preferred_height_vfunc( int& minimum_height, int& natural_height 
     minimum_height = 0;
     natural_height = height_client();
 }
+#endif // USE_GTKMM4

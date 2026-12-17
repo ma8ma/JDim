@@ -1,5 +1,7 @@
 // ライセンス: GPL2
 
+// TODO: GTK4 [Menu] Gtk::MenuItem を使わない仕組みに移行する。
+#ifndef USE_GTKMM4
 //#define _DEBUG
 #include "jddebug.h"
 
@@ -64,3 +66,4 @@ void HistoryMenu::slot_deactivate_menu()
 
     m_activate = false;
 }
+#endif // USE_GTKMM4

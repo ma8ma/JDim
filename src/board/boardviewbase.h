@@ -100,11 +100,13 @@ namespace BOARD
 
         // 右クリックメニュー
         Glib::RefPtr<Gio::SimpleActionGroup> m_action_group;
+#ifndef USE_GTKMM4
         Gtk::Menu m_popup_menu_delete;
         Gtk::Menu m_popup_menu_favorite_article;
         Gtk::Menu m_popup_menu_favorite;
         Gtk::Menu m_popup_menu_mul;
         Gtk::Menu m_popup_menu;
+#endif
 
     public:
 
@@ -132,7 +134,9 @@ namespace BOARD
         void clock_in() override;
 
         // キーを押した        
+#ifndef USE_GTKMM4
         bool slot_key_press( GdkEventKey* event ) override;
+#endif
 
         void write() override;
         void stop() override;
@@ -193,7 +197,9 @@ namespace BOARD
         void activate_act_before_popupmenu( const std::string& url ) override;
 
         // ポップアップメニュー取得
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu( const std::string& url ) override;
+#endif
 
         // view更新
         void update_view_impl( const std::vector< DBTREE::ArticleBase* >& list_article, const bool loading_fin );
@@ -219,7 +225,9 @@ namespace BOARD
     private:
 
         void setup_action();
+#ifndef USE_GTKMM4
         void setup_popupmenu( Gtk::Menu& menu, const Glib::RefPtr<Glib::Object>& model );
+#endif
 
         // 通常の右クリックメニューの作成
         Glib::RefPtr<Gio::MenuModel> create_context_menu() const;
@@ -260,11 +268,13 @@ namespace BOARD
         int slot_compare_row( const Gtk::TreeModel::iterator& a, const Gtk::TreeModel::iterator& b );
 
         // UI
+#ifndef USE_GTKMM4
         bool slot_button_press( GdkEventButton* event );
         bool slot_button_release( GdkEventButton* event );
         bool slot_motion_notify( GdkEventMotion* event );
         bool slot_key_release( GdkEventKey* event );
         bool slot_scroll_event( GdkEventScroll* event );
+#endif
         bool slot_query_tooltip( int x, int y, bool keyboard_tooltip, const Glib::RefPtr<Gtk::Tooltip>& tooltip );
 
         void slot_bookmark( int bookmark );
@@ -283,8 +293,10 @@ namespace BOARD
         void slot_delete_logs();
 
         // ドラッグアンドドロップ
+#ifndef USE_GTKMM4
         void slot_drag_data_get( const Glib::RefPtr<Gdk::DragContext>& context,
                                  Gtk::SelectionData& selection_data, guint info, guint time );
+#endif
         void slot_dropped_url_list( const std::list< std::string >& );
 
         bool open_row( const Gtk::TreePath& path, const bool tab, const bool reget );

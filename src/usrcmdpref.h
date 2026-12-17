@@ -51,7 +51,9 @@ namespace CORE
 
         // ポップアップメニュー
         Glib::RefPtr<Gio::SimpleActionGroup> m_action_group;
+#ifndef USE_GTKMM4
         Gtk::Menu m_treeview_menu;
+#endif
 
         CONTROL::Control m_control;
 
@@ -66,10 +68,12 @@ namespace CORE
         // OK押した
         void slot_ok_clicked() override;
 
+#ifndef USE_GTKMM4
         bool slot_button_press( GdkEventButton* event );
         bool slot_button_release( GdkEventButton* event );
         bool slot_key_press( GdkEventKey* event );
         bool slot_key_release( GdkEventKey* event );
+#endif
 
         void show_popupmenu();
         void delete_row();

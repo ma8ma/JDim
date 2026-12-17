@@ -125,6 +125,7 @@ bool CONTROL::is_ascii( const guint keysym )
 }
 
 
+#ifndef USE_GTKMM4
 static void slot_set_menu_motion( Gtk::Widget& widget )
 {
     const auto item = dynamic_cast< Gtk::MenuItem* >( &widget );
@@ -166,6 +167,7 @@ static void slot_set_menu_motion( Gtk::Widget& widget )
         CONTROL::set_menu_motion( item->get_submenu() );
     }
 }
+#endif // USE_GTKMM4
 
 
 /** @brief メニュー項目にアクセラレーターキーの表示を追加する
@@ -199,12 +201,15 @@ const Glib::RefPtr<Gio::MenuItem>& CONTROL::set_accel_abbrev( const Glib::RefPtr
 
 
 // メニューにショートカットキーやマウスジェスチャを表示
+#ifndef USE_GTKMM4
+// TODO: GTK4 [Menu] Gio::MenuModel の構築時にショートカットキーやマウスジェスチャーをラベルへ反映する方法を検討する。
 void CONTROL::set_menu_motion( Gtk::Menu* menu )
 {
     if( !menu ) return;
 
     menu->foreach( &slot_set_menu_motion );
 }
+#endif
 
 
 // IDからモードを取得

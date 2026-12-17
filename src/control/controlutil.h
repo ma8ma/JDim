@@ -28,7 +28,9 @@ namespace CONTROL
     bool is_ascii( const guint keysym );
 
     // メニューにショートカットキーやマウスジェスチャを表示
+#ifndef USE_GTKMM4
     void set_menu_motion( Gtk::Menu* menu );
+#endif
 
     /// メニュー項目にアクセラレーターキーの表示を追加する
     const Glib::RefPtr<Gio::MenuItem>& set_accel_abbrev( const Glib::RefPtr<Gio::MenuItem>& item, int id );

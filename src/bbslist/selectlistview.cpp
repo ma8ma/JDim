@@ -61,6 +61,8 @@ bool SelectListView::operate_view( const int control )
 //
 // SKELETON::View::show_popupmenu() を参照すること
 //
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#ifndef USE_GTKMM4
 Gtk::Menu* SelectListView::get_popupmenu( const std::string& url )
 {
     Gtk::Menu* popupmenu;
@@ -80,6 +82,7 @@ Gtk::Menu* SelectListView::get_popupmenu( const std::string& url )
 
     return popupmenu;
 }
+#endif
 
 
 //

@@ -74,6 +74,8 @@ void FavoriteListView::show_view()
 //
 // SKELETON::View::show_popupmenu() を参照すること
 //
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#ifndef USE_GTKMM4
 Gtk::Menu* FavoriteListView::get_popupmenu( const std::string& url )
 {
     Gtk::Menu* popupmenu = nullptr;
@@ -94,3 +96,4 @@ Gtk::Menu* FavoriteListView::get_popupmenu( const std::string& url )
 
     return popupmenu;
 }
+#endif

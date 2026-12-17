@@ -35,7 +35,9 @@ ImageWin::ImageWin( Gtk::Widget& tab, Gtk::Widget& view )
 
     if( ! CONFIG::get_fold_image() ) set_transient_for( *CORE::get_mainwindow() );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 

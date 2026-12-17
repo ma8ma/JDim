@@ -39,7 +39,9 @@ namespace IMAGE
 
       protected:
 
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu( const std::string& url ) override;
+#endif
 
       private:
 

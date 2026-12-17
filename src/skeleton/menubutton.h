@@ -5,6 +5,8 @@
 #ifndef _MENUBUTTON_H
 #define _MENUBUTTON_H
 
+#include "jdlib/sigc_compat.h"
+
 #include <gtkmm.h>
 
 #include <memory>
@@ -18,14 +20,16 @@ namespace SKELETON
 {
     class MenuButton : public Gtk::Button
     {
-        typedef sigc::signal< void > SIG_BUTTON_CLICKED;
-        typedef sigc::signal< void, const int > SIG_SELECTED;
+        typedef JDLIB::compat::signal< void() > SIG_BUTTON_CLICKED;
+        typedef JDLIB::compat::signal< void(const int) > SIG_SELECTED;
 
         SIG_BUTTON_CLICKED m_sig_clicked;
         SIG_SELECTED m_sig_selected;
 
+#ifndef USE_GTKMM4
         std::unique_ptr<Gtk::Menu> m_popupmenu;
         std::vector< Gtk::MenuItem* > m_menuitems;
+#endif
         Gtk::Widget* m_label{};
 
         Gtk::Image* m_arrow{};
@@ -70,9 +74,11 @@ namespace SKELETON
 
       void slot_menu_selected( int i );
 
+#ifndef USE_GTKMM4
       bool slot_enter( GdkEventCrossing* event );
       bool slot_leave( GdkEventCrossing* event );
       bool slot_motion( GdkEventMotion* event );
+#endif
       void check_on_arrow( int ex );
     };
 }

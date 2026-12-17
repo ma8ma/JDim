@@ -40,9 +40,9 @@ namespace CORE
 
         BrowserPref( Gtk::Window* parent, const std::string& url )
             : SKELETON::PrefDiag( parent, url )
-            , m_vbox{ Gtk::ORIENTATION_VERTICAL, 0 }
+            , m_vbox{ JDLIB::compat::Orientation::VERTICAL, 0 }
             , m_label_notice( "使用するWebブラウザを選択して下さい\nリンククリック時に %LINK をURLに置換します" )
-            , m_hbox{ Gtk::ORIENTATION_HORIZONTAL, 0 }
+            , m_hbox{ JDLIB::compat::Orientation::HORIZONTAL, 0 }
         {
             const int mrg = 8;
 
@@ -59,9 +59,9 @@ namespace CORE
             m_entry_browser.set_text( CONFIG::get_command_openurl() );
             m_hbox.set_spacing( mrg );
             m_hbox.set_border_width( mrg );
-            m_hbox.add( m_entry_browser );
+            JDLIB::compat::box_append_expand( m_hbox, m_entry_browser );
             m_frame.set_label( "ブラウザ起動コマンド" );
-            m_frame.add( m_hbox );
+            JDLIB::compat::set_child( m_frame, m_hbox );
             m_label_notice.set_xalign( 0 );
 
             m_vbox.set_border_width( mrg );
@@ -75,7 +75,9 @@ namespace CORE
             set_activate_entry( m_entry_browser );
 
             set_title( "Webブラウザ設定" );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
             resize( 400, 100 );
         }
     };

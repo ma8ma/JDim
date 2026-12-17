@@ -77,7 +77,9 @@ namespace CORE
             JDLIB::compat::box_append_expand( *get_content_area(), m_notebook );
             set_title( "全体あぼ〜ん設定" );
             resize( 600, 400 );
+#ifndef USE_GTKMM4
             show_all_children();
+#endif
             m_notebook.set_current_page( 0 );
         }
 

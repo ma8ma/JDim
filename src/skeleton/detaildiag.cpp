@@ -35,7 +35,9 @@ DetailDiag::DetailDiag( Gtk::Window* parent, const std::string& url,
 
     JDLIB::compat::box_append_expand( *get_content_area(), m_notebook );
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
     grab_ok();
 }
 

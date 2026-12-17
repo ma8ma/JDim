@@ -46,10 +46,12 @@ namespace IMAGE
 
       protected:
 
+#ifndef USE_GTKMM4
         Gtk::Menu* get_popupmenu( const std::string& url ) override;
 
         bool slot_button_press( GdkEventButton* event ) override;
         bool slot_motion_notify( GdkEventMotion* event ) override;
+#endif
 
       private:
 

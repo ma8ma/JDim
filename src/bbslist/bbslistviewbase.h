@@ -93,7 +93,9 @@ namespace BBSLIST
 
         Glib::RefPtr<Gio::SimpleActionGroup> m_action_group;
         Glib::RefPtr<Gtk::Builder> m_builder;
+#ifndef USE_GTKMM4
         std::map<std::string, Gtk::Menu> m_map_popupmenu;
+#endif
 
       protected:
 
@@ -196,7 +198,9 @@ namespace BBSLIST
                             JDLIB::span<const std::string_view> remove_dirs );
 
         // idからポップアップメニュー取得
+#ifndef USE_GTKMM4
         Gtk::Menu* id2popupmenu( const std::string& id );
+#endif
 
       public:
 
@@ -221,7 +225,9 @@ namespace BBSLIST
         void clock_in() override;
 
         // キーを押した
+#ifndef USE_GTKMM4
         bool slot_key_press( GdkEventKey* event ) override;
+#endif
 
         void stop() override;
         void redraw_view() override;
@@ -290,11 +296,13 @@ namespace BBSLIST
         void check_update_dir( const bool root, const bool open );
 
 
+#ifndef USE_GTKMM4
         bool slot_button_press( GdkEventButton* event );
         bool slot_button_release( GdkEventButton* event );
         bool slot_motion_notify( GdkEventMotion* event );
         bool slot_key_release( GdkEventKey* event );
         bool slot_scroll_event( GdkEventScroll* event );
+#endif
         void slot_dropped_from_other( const CORE::DATA_INFO_LIST& list_info );
 
         void slot_open_tab();

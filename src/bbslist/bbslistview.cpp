@@ -188,13 +188,13 @@ void BBSListViewMain::delete_view()
     std::list< Gtk::TreeModel::iterator > list_it = get_treeview().get_selected_iterators();
     if( std::any_of( list_it.cbegin(), list_it.cend(),
                      [this]( const Gtk::TreeIter& iter ) { return ! is_etcboard( iter ); } ) ) {
-        SKELETON::MsgDiag mdiag( get_parent_win(), "通常の板は削除出来ません", false, Gtk::MESSAGE_ERROR );
+        SKELETON::MsgDiag mdiag( get_parent_win(), "通常の板は削除出来ません", false, JDLIB::compat::MessageType::ERROR );
         mdiag.run();
         return;
     }
 
-    SKELETON::MsgDiag mdiag( get_parent_win(), "削除しますか？", false, Gtk::MESSAGE_QUESTION, Gtk::BUTTONS_YES_NO );
-    if( mdiag.run() != Gtk::RESPONSE_YES ) return;
+    SKELETON::MsgDiag mdiag( get_parent_win(), "削除しますか？", false, JDLIB::compat::MessageType::QUESTION, JDLIB::compat::ButtonsType::YES_NO );
+    if( mdiag.run() != JDLIB::compat::ResponseType::YES ) return;
 
     delete_view_impl();
 }
@@ -294,6 +294,8 @@ void BBSListViewMain::show_preference()
 //
 // SKELETON::View::show_popupmenu() を参照すること
 //
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#ifndef USE_GTKMM4
 Gtk::Menu* BBSListViewMain::get_popupmenu( const std::string& url )
 {
     Gtk::Menu* popupmenu = nullptr;
@@ -344,3 +346,4 @@ Gtk::Menu* BBSListViewMain::get_popupmenu( const std::string& url )
 
     return popupmenu;
 }
+#endif // USE_GTKMM4

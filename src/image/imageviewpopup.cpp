@@ -118,7 +118,11 @@ void ImageViewPopup::set_label( const std::string& status )
 {
     if( !m_label ){
         m_label = std::make_unique<Gtk::Label>( status );
+#ifdef USE_GTKMM4
+        get_event().append( *m_label );
+#else
         get_event().add( *m_label );
+#endif
 
         // $XDG_CONFIG_HOME/gtk-3.0/gtk.css から設定できるようにCSSセレクタを追加する (テスト用)
         m_label->set_name( "jdim-imageview-popup" );
@@ -136,7 +140,11 @@ void ImageViewPopup::set_label( const std::string& status )
 void ImageViewPopup::remove_label()
 {
     if( m_label ){
+#ifdef USE_GTKMM4
+        get_event().remove( *m_label );
+#else
         get_event().remove();
+#endif
         m_label.reset();
     }
 }
@@ -310,7 +318,9 @@ void ImageViewPopup::show_view_impl()
         set_height_client( height_client() + margin*2 + border_width*2 );
     }
 
+#ifndef USE_GTKMM4
     show_all_children();
+#endif
 }
 
 
@@ -351,11 +361,14 @@ void ImageViewPopup::clicked()
 //
 // SKELETON::View::show_popupmenu() を参照すること
 //
+// TODO: GTK4 [Menu] Gio::MenuModel と Gtk::PopoverMenu を使用する方式に移行する。
+#ifndef USE_GTKMM4
 Gtk::Menu* ImageViewPopup::get_popupmenu( const std::string& url )
 {
-    Gtk::Menu* popupmenu = dynamic_cast< Gtk::Menu* >( ui_manager()->get_widget( "/popup_menu_popup" ) );
+    Gtk::Menu* popupmenu = get_popupmenu_impl( "/popup_menu_popup" );
     return popupmenu;
 }
+#endif
 
 
 //
